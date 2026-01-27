@@ -72,3 +72,4 @@ Change the second Network Adapter to `480-internal`, which will be the 10.0.17.2
 
 I then applied custom settings to the Firewall in accordance to the [Network Diagram](https://github.com/savannahc502/SavC-TechJournal-SEC480/wiki/Hardware-and-ESXI-Setup#network-diagram). 
 
+The commands are saved in the code page at [Milestone1_Firewall.txt](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/Milestone1_Firewall.txt).
