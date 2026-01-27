@@ -47,5 +47,20 @@ Add a new port group to the virtual switch
 
 This is what the port groups should look like now. 
 
-# 
+# ISO Upload 
+
+<img width="805" height="149" alt="image" src="https://github.com/user-attachments/assets/76457363-6d79-4a0a-a2d0-e02d2ba17f27" />
+* Using datastore 2 now to upload ISOs for our VMs
+* Data store browser gives file view > create directory 
+
+***
+<img width="308" height="179" alt="image" src="https://github.com/user-attachments/assets/3abff8b7-c91c-40c5-a4de-71c648545322" />
+
+Upload the appropriate ISO images that will be used to setup the VMs
+
+# Create VMS: Management Ubuntu 
+
+<img width="618" height="366" alt="image" src="https://github.com/user-attachments/assets/806d5603-d481-49dd-9fa4-6154860829c8" />
+
+
 
