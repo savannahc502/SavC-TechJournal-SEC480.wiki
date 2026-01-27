@@ -10,3 +10,5 @@ The first milestone required setting up my own physical server, which included i
 [[Hardware and ESXI Setup]]
 
 [[VMWare Initial Setup]]
+
+[[Firewall VyOS and Ubuntu VM Setup]]
