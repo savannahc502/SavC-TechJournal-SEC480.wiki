@@ -5,6 +5,8 @@ Welcome to the SavC-TechJournal-SEC480 wiki! This chronicles my labs and notes f
 
 # Milestone 1: Bare Metal Setup 
 
+The first milestone required setting up my own physical server, which included installing ESXI 8 and deploying basic services such as networking, a firewall (VyOS), and a management virtual machine (Ubuntu).
+
 [[Hardware and ESXI Setup]]
 
-The first milestone required setting up my own physical server, which included installing ESXI 8 and deploying basic services such as networking, a firewall (VyOS), and a management virtual machine (Ubuntu).
+[[VMWare Initial Setup]]
