@@ -62,5 +62,27 @@ Upload the appropriate ISO images that will be used to setup the VMs
 
 <img width="618" height="366" alt="image" src="https://github.com/user-attachments/assets/806d5603-d481-49dd-9fa4-6154860829c8" />
 
+***
+<img width="873" height="351" alt="image" src="https://github.com/user-attachments/assets/2c01a7c9-ee19-4e27-8e14-a5f564a4c7cd" />
+
+***
+<img width="865" height="603" alt="image" src="https://github.com/user-attachments/assets/90e138d1-476a-4baa-9474-0cf6a9ce8bda" />
+
+<img width="865" height="595" alt="image" src="https://github.com/user-attachments/assets/5addc3f8-b489-413c-95d6-fd709ee9ffd4" />
+
+> [!IMPORTANT]
+> Switch the network adapter to `VM Network`, because that port group is connected to the host’s external network, which makes installing the OS much easier. After the OS is installed and the VM is configured, you’ll switch it to the internal port group instead.
+
+> [!WARNING]
+> Make sure to select the `thin provisioned` option 
+
+> [!NOTE] 
+> `Thin provisioning` is important because it lets a VM use only the storage it actually needs, instead of reserving the full disk size on day one (thick provisioning), which saves space and lets you fit more VMs on the same datastore.
+
+# Create VMS: Firewall
+
+<img width="883" height="589" alt="image" src="https://github.com/user-attachments/assets/b095bfb7-60a4-4840-a431-3a570534be88" />
+
+<img width="817" height="381" alt="image" src="https://github.com/user-attachments/assets/fe5f5208-0d6c-409c-afd3-e0ace53fb31a" />
 
 
