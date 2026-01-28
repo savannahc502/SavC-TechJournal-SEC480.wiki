@@ -12,3 +12,5 @@ The first milestone required setting up my own physical server, which included i
 [[VMWare Initial Setup]]
 
 [[Firewall VyOS and Ubuntu VM Setup]]
+
+[[Demonstration of Completion Video]]
