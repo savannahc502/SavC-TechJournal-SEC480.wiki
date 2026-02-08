@@ -127,3 +127,47 @@ After creating the baseline snapshot:
 1. Set the Administrator password.
 1. Set the static IP according to the assignment sheet.
 1. Access the server only via SSH from your Xubuntu management box.
+
+## Network Configurations 
+
+| Setting | Value |
+| ------- | ----- |
+| Segment | 480‑WAN |
+| IP | 10.0.17.4/24 |
+| Gateway | 10.0.17.2 (VyOS) |
+| DNS | 10.0.17.2 initially |
+| Hostname | dc1 |
+
+Rename Computer: 
+```
+Rename-Computer -NewName "dc1" -Restart
+```
+
+## Active Directory Installation
+
+```
+ssh deployer@10.0.17.4
+
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+Install-ADDSForest -DomainName savannah.local -InstallDNS
+
+New-ADUser -Name savannah-adm -AccountPassword $pw -enabled:$true -confirm:$false
+Add-ADGroupMember -Identity "Domain Admins" -Members savannah-adm -confirm:$false
+Add-ADGroupMember -Identity "Enterprise Admins" -Members savannah-adm -confirm:$false
+
+Add-DnsServerPrimaryZone -NetworkID 10.0.17.0/24 -ReplicationScope “Domain”
+
+Add-DnsServerResourceRecordA -Name "480-FW-Savannah" -ZoneName "savannah.local" -AllowUpdateAny -IPv4Address "10.0.17.2" -CreatePtr
+Add-DnsServerResourceRecordA -Name "vcenter.savannah.local" -ZoneName "savannah.local" -AllowUpdateAny -IPv4Address "10.0.17.3" -CreatePtr
+Add-DnsServerResourceRecordA -Name "480-MGMT-Savannah" -ZoneName "savannah.local" -AllowUpdateAny -IPv4Address "10.0.17.100" -CreatePtr
+Add-DnsServerResourceRecordA -Name "dc1" -ZoneName "savannah.local" -AllowUpdateAny -IPv4Address "10.0.17.4" -CreatePtr
+
+Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name "fDenyTSConnections" -Value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+
+Install-WindowsFeature DHCP -IncludeManagementTools
+Add-DhcpServerv4Scope 
+Set-DhcpServerv4OptionValue -DnsDomain savannah.local -DnsServer 10.0.17.4
+Set-DhcpServerv4OptionValue -Router 10.0.17.2
+Add-DhcpServerInDC -DnsName "dc1.savannah.local"
+```
