@@ -76,3 +76,54 @@ Open Powershell, enter ‘sconfig’
   Updates page
 </p>
 
+## Installing VMware Tools
+
+After completing all Windows Updates in Audit Mode:
+* In the ESXi host console, open the VM.
+* Click the gear icon → Guest OS → Install VMware Tools.
+* The ISO mounts automatically inside the VM.
+* Run the installer inside Windows Server.
+* Select Typical installation.
+* Reboot when prompted.
+
+## Sysprep Script
+
+Download the script: 
+```
+wget https://tinyurl.com/480sysprep -OutFile C:\sysprep.ps1
+```
+
+DO NOT Run the script. Instead: 
+* Run each line manually instead of executing the script all at once.
+* Uncomment any commented lines before running.
+* Ignore Write-Host lines.
+* Power configuration lines at the end are not required.
+
+Before running Sysprep, reboot the VM to clear any existing sysprep sessions:
+```
+C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /unattend:C:\unattend.xml
+```
+
+If you see “sysprep tool is already running”, close the Sysprep window and try again. If it persists:
+* Reboot the VM.
+* Close the Sysprep dialog.
+* Re-run the command.
+
+# Preparing the VM for Snapshot
+1. Shut down the VM.
+1. Remove the ISO/CDROM from VM Settings → CD/DVD Drive.
+1. Verify the VM has no MAC address assigned in ESXi.
+   1. If it does:
+   1. Remove the network adapter
+   1. Re-add a new one
+1. Change CDROM to Host Device (can remain connected).
+1. Ensure the VM is powered off.
+1. Take the Base Snapshot 
+
+# Active Directory Deployment (SSH‑Only Configuration)
+
+After creating the baseline snapshot:
+1. Boot the VM.
+1. Set the Administrator password.
+1. Set the static IP according to the assignment sheet.
+1. Access the server only via SSH from your Xubuntu management box.
