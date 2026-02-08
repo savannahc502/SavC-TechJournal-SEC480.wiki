@@ -80,8 +80,14 @@ Open Powershell, enter ‘sconfig’
 
 After completing all Windows Updates in Audit Mode:
 * In the ESXi host console, open the VM.
+
+<img width="460" height="258" alt="image" src="https://github.com/user-attachments/assets/03949c62-71b2-4e6e-8bdf-6e51ad45f303" />
+
 * Click the gear icon → Guest OS → Install VMware Tools.
 * The ISO mounts automatically inside the VM.
+
+<img width="395" height="350" alt="image" src="https://github.com/user-attachments/assets/afa2234f-738e-4d3e-aff4-209a50604fcc" />
+
 * Run the installer inside Windows Server.
 * Select Typical installation.
 * Reboot when prompted.
@@ -129,6 +135,11 @@ After creating the baseline snapshot:
 1. Access the server only via SSH from your Xubuntu management box.
 
 ## Network Configurations 
+
+> [!WARNING]
+> The Network Connections folder was completely gone. Solution: Add another Network Adapter with the 480-Internal
+
+
 
 | Setting | Value |
 | ------- | ----- |
