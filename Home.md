@@ -15,9 +15,6 @@ The first milestone required setting up my own physical server, which included i
 
 [[Demonstration of Completion Video]]
 
-
-***
-
 # Milestone 2: AD and VCenter
 
 [[AD Setup, Baseline and Provisioning]]
