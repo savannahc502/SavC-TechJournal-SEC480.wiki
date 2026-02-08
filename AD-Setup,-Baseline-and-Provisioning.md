@@ -187,3 +187,5 @@ Set-DhcpServerv4OptionValue -DnsDomain savannah.local -DnsServer 10.0.17.4
 Set-DhcpServerv4OptionValue -Router 10.0.17.2
 Add-DhcpServerInDC -DnsName "dc1.savannah.local"
 ```
+
+<img width="431" height="133" alt="image" src="https://github.com/user-attachments/assets/880bb332-d91b-4861-bc1f-25b65ac0f0ed" />
