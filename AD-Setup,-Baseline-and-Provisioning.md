@@ -158,7 +158,12 @@ Rename-Computer -NewName "dc1" -Restart
 
 ```
 ssh deployer@10.0.17.4
+```
 
+<img width="832" height="610" alt="image" src="https://github.com/user-attachments/assets/ce784a0e-0af4-44f6-9c52-e95d9e1dedbd" />
+
+
+```
 Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
 Install-ADDSForest -DomainName savannah.local -InstallDNS
 
