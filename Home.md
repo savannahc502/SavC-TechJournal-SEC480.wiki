@@ -18,4 +18,8 @@ The first milestone required setting up my own physical server, which included i
 
 ***
 
-# Milestone 2:
+# Milestone 2: AD and VCenter
+
+[[AD Setup, Baseline and Provisioning]]
+
+[[VCenter Installation and Setup]]
