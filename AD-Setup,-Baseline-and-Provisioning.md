@@ -189,3 +189,9 @@ Add-DhcpServerInDC -DnsName "dc1.savannah.local"
 ```
 
 <img width="431" height="133" alt="image" src="https://github.com/user-attachments/assets/880bb332-d91b-4861-bc1f-25b65ac0f0ed" />
+
+# Video Demo
+
+https://github.com/user-attachments/assets/323ae4ae-b724-4889-996a-9107ee08a4ca
+
+
