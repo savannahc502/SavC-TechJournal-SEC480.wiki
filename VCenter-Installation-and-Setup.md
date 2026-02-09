@@ -138,4 +138,5 @@ Run the installer without sandbox:
 
 Visit `https://vcenter.savannah.local:433` in a browser on the cyber.local network and use `administrator@vsphere.local` to login. 
 
+<img width="980" height="654" alt="image" src="https://github.com/user-attachments/assets/9d47355e-78a0-4fb5-90a5-ddf6000cb016" />
 
