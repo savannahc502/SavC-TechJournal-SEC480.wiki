@@ -69,6 +69,40 @@ Run the installer without sandbox:
 
 # Install VCenter
 
-<img width="194" height="305" alt="image" src="https://github.com/user-attachments/assets/15886ceb-c598-4c40-9f76-d202d6f98fe8" />
+<p align="center">
+  <img width="194" height="305" alt="image" src="https://github.com/user-attachments/assets/15886ceb-c598-4c40-9f76-d202d6f98fe8" />
+</p>
+<p align="center">
+  1. Install Option
+</p>
+
+<p align="center">
+  <img width="619" height="380" alt="image" src="https://github.com/user-attachments/assets/0b410039-d785-4128-b34a-9c6833e7d856" />
+</p>
+<p align="center">
+  2. Setting Deployment Target
+</p>
+
+<p align="center">
+  <img width="647" height="285" alt="image" src="https://github.com/user-attachments/assets/104144d5-417f-4de0-b7f5-b6c38ada7ab1" />
+</p>
+<p align="center">
+  3. Set Password and VM Name to vcenter
+</p>
+
+<p align="center">
+  <img width="581" height="282" alt="image" src="https://github.com/user-attachments/assets/6d9fb18e-9d8d-486b-bcd1-47253076cd84" />
+</p>
+<p align="center">
+  4. Tiny Deployment Size
+</p>
+
+
+<p align="center">
+  <img width="697" height="453" alt="image" src="https://github.com/user-attachments/assets/7be0ba88-3f64-4e52-921c-101b474fc557" />
+</p>
+<p align="center">
+  5. Thin provisioning
+</p>
 
 
