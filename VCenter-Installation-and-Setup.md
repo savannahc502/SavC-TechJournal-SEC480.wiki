@@ -105,4 +105,17 @@ Run the installer without sandbox:
   5. Thin provisioning
 </p>
 
+<p align="center">
+  <img width="674" height="551" alt="image" src="https://github.com/user-attachments/assets/3b56ac51-4e7f-44cc-a72f-69067337481a" />
+</p>
+<p align="center">
+  6. Network Settings
+</p>
+
+<p align="center">
+  <img width="676" height="536" alt="image" src="https://github.com/user-attachments/assets/a7aca559-0b82-4a08-9173-4ad30acd47a5" />
+</p>
+<p align="center">
+  7. Stage One Install Details
+</p>
 
