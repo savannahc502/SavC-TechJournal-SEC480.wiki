@@ -119,3 +119,23 @@ Run the installer without sandbox:
   7. Stage One Install Details
 </p>
 
+<p align="center">
+  <img width="663" height="228" alt="image" src="https://github.com/user-attachments/assets/8223ddc5-4287-4aea-971d-ca09a18645cc" />
+</p>
+<p align="center">
+  8. Second Stage. NTP Server
+</p>
+
+
+<p align="center">
+  <img width="721" height="400" alt="image" src="https://github.com/user-attachments/assets/0bfb84f7-4dac-4d06-b37c-889fe58c4933" />
+</p>
+<p align="center">
+  9. SSO Configuration
+</p>
+
+# Accessing vSphere
+
+Visit `https://vcenter.savannah.local:433` in a browser on the cyber.local network and use `administrator@vsphere.local` to login. 
+
+
