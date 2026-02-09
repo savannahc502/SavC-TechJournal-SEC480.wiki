@@ -140,3 +140,7 @@ Visit `https://vcenter.savannah.local:433` in a browser on the cyber.local netwo
 
 <img width="980" height="654" alt="image" src="https://github.com/user-attachments/assets/9d47355e-78a0-4fb5-90a5-ddf6000cb016" />
 
+# Video Demo
+
+https://github.com/user-attachments/assets/ca8b16d0-08b0-45ef-865c-831379f17fc9
+
