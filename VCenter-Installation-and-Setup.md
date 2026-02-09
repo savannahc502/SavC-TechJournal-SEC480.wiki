@@ -52,6 +52,23 @@ NET STOP w32time
 NET START w32time
 ```
 
-# Mount the VCSA ISO on MGMT
+# Mount the VCSA ISO on MGMT and Prep Installation
+
+Point the CD/DVD Drive One for the MGMT Box to the VSCA ISO. Make sure it's connected: 
+
+<img width="695" height="443" alt="image" src="https://github.com/user-attachments/assets/219d5c79-b259-4806-a875-9308d4b8cc53" />
+
+Navigate to `/media/user/VMWare VCSA/vcsa-ui-installer/lin64`: 
+
+<img width="1012" height="249" alt="image" src="https://github.com/user-attachments/assets/ad0026fe-3446-48e6-9673-1b04793d70d7" />
+
+Run the installer without sandbox: 
+```
+./installer  --no-sandbox
+```
+
+# Install VCenter
+
+<img width="194" height="305" alt="image" src="https://github.com/user-attachments/assets/15886ceb-c598-4c40-9f76-d202d6f98fe8" />
 
 
