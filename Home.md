@@ -21,7 +21,7 @@ The first milestone required setting up my own physical server, which included i
 
 [[VCenter Installation and Setup]]
 
-# Milestone 3: SSO and Linked Clones
+# Milestone 3 and 4: SSO and Linked Clones
 
 [[SSO with VCenter]]
 
