@@ -25,7 +25,36 @@ w32tm /resync
 ```
 > NTP uses port 123, so I also, by recommendation of Lily Pouliot, allowed inbound and outbound for all 123 port traffic.
 
- 
+<img width="382" height="148" alt="{1877136E-608F-403A-9115-DB566FE26116}" src="https://github.com/user-attachments/assets/0a1b3a0d-483d-4d4e-b9bf-8cd0c1f37b85" />
 
+# Datacenter Logical Organization in VCenter
 
+A `Data Center` in VCenter is a logical boundary to organize hosts, clusters, networks, datastores and more. 
+
+<img width="731" height="138" alt="{CC79B06D-9DC4-4EDD-9FAD-64D6E931D304}" src="https://github.com/user-attachments/assets/4369b990-7f4c-4a9d-899f-0084d28b7ff3" />
+
+Upon creating the SEC480 Data Center, the page will appear empty: 
+
+<img width="1092" height="522" alt="{39306185-BCD8-4873-A8EA-895C3CD75936}" src="https://github.com/user-attachments/assets/b07bbe82-143c-40c0-b1ca-a108bb02d80c" />
+
+## Adding a Host (VM) in VCenter 
+
+Since the goal of setting up VCenter is to have a centralized management center for the savannah.local environment, the VMs that have been created already need to be "added" in: 
+
+<img width="645" height="249" alt="{28452B59-BE3B-40D7-823F-C2C4CE405D70}" src="https://github.com/user-attachments/assets/cfa06c21-1858-4521-b1fc-6658810dbdbe" />
+
+After going through the basic settings, a host summary will appear (look, all my children!): 
+
+<img width="1035" height="350" alt="{5A61596F-A872-4BBE-BF02-AA6C23785BCB}" src="https://github.com/user-attachments/assets/edc54ece-faf2-4257-b3f5-8bfab94439ce" />
+
+<img width="433" height="359" alt="{FB643259-F226-43A6-8F6C-06821FCE73E5}" src="https://github.com/user-attachments/assets/b3f64521-ec44-45f8-9fba-77e2433a8951" />
+
+# Joining VCenter to a Domain
+
+Within vCenter, go to: Administration > Single Sign On > Configuration > Identity Sources > Active Directory Domain > Join AD: 
+
+<img width="503" height="279" alt="{BD88D05E-57F4-4440-9E30-AF493B640FAC}" src="https://github.com/user-attachments/assets/d4b5d5e2-3d2a-4329-8d3f-33b9a82a6a39" />
+
+<img width="536" height="229" alt="{1C84394A-D738-458B-8EA8-B7CB99167293}" src="https://github.com/user-attachments/assets/27a9246d-5a00-45ea-b5a6-a4a10e0c3751" />
+* Enter Admin creds when requested and then reboot the vcenter node through the management page
 
