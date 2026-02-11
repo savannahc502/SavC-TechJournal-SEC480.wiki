@@ -20,3 +20,9 @@ The first milestone required setting up my own physical server, which included i
 [[AD Setup, Baseline and Provisioning]]
 
 [[VCenter Installation and Setup]]
+
+# Milestone 3: SSO and Linked Clones
+
+[[SSO with VCenter]]
+
+[[Linked VM Clones]]
