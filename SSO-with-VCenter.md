@@ -58,3 +58,18 @@ Within vCenter, go to: Administration > Single Sign On > Configuration > Identit
 <img width="536" height="229" alt="{1C84394A-D738-458B-8EA8-B7CB99167293}" src="https://github.com/user-attachments/assets/27a9246d-5a00-45ea-b5a6-a4a10e0c3751" />
 * Enter Admin creds when requested and then reboot the vcenter node through the management page
 
+After rebooting, go back to Administration > Single Sign On > Configuration > Identity Sources, then ADD
+
+<img width="849" height="444" alt="{DDDFE979-1524-4C1D-8C99-5EDA324F6A82}" src="https://github.com/user-attachments/assets/0e00de19-86b5-4d34-b743-1099fcecdc4f" />
+
+# Add Domain Admins to VCenter 
+
+Within vCenter, go to: Administration > Single Sign On > Users and Groups > Groups > Select "Administrators" from the Group Name list > Edit > in the "Add Members," add the SAVANNAH.LOCAL admins: 
+
+<img width="866" height="484" alt="{4E6C9752-4029-40AD-AD34-EDE97E3B61CF}" src="https://github.com/user-attachments/assets/6135994c-5762-4957-b4b2-d3d04cf4c0c8" />
+
+Domain administrators can now log into VCenter!: 
+
+<img width="442" height="219" alt="{512E0564-164D-4A35-B1A4-BBA20CF5919F}" src="https://github.com/user-attachments/assets/fb4ec2b9-8265-4fb9-ba7b-bf89994dbfe6" />
+
+ 
