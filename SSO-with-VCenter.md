@@ -74,4 +74,8 @@ Domain administrators can now log into VCenter!:
 
 <img width="442" height="219" alt="{512E0564-164D-4A35-B1A4-BBA20CF5919F}" src="https://github.com/user-attachments/assets/fb4ec2b9-8265-4fb9-ba7b-bf89994dbfe6" />
 
- 
+# Video Demo
+
+https://github.com/user-attachments/assets/b20eb968-006f-45c7-8f05-0074717f008f
+
+
