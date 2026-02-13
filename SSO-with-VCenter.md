@@ -1,5 +1,7 @@
 # Introduction to Milestone
 
+In this part of Milestone 3, I’m picking up where I left off in Milestone 2 by finishing the vCenter updates and getting SSO fully integrated with my domain. My goal here is to make sure vCenter is synced, joined to my AD environment, and ready for me to log in using my named domain admin account.
+
 # VCenter Server Management Portal
 
 <img width="559" height="554" alt="{F7CF3FEB-DCC0-4A20-9269-0FFC7CB99988}" src="https://github.com/user-attachments/assets/6cdf22dd-0c8f-41e7-87a0-61b2f2d0ea08" />
