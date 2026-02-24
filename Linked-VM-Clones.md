@@ -60,6 +60,12 @@ First, I need to setup some logical organization in VSphere to prep for cloning 
 
 <img width="339" height="250" alt="image" src="https://github.com/user-attachments/assets/16fb803b-82d7-43e6-9e65-fda6b40e1509" />
 
+# Scripting for Clone Creation 
+
+A `full clone` is a completely independent copy of a VM. It has its own files, its own disk, and no ties back to the original. A `linked clone` is lightweight and fast because it shares the base VM’s disk and only stores changes, but it depends on that base snapshot to function (so that base snapshot cannot be deleted).
+
+This script can below can be used to create either. It is also stored [here](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/VMClones.ps1). 
+
 ```
 # Author: Savannah Ciak
 # Date: 2/23/2026
@@ -78,7 +84,7 @@ $Type = Read-Host "Full or Linked Clone? 'F' for full clone or 'L' for linked cl
 $vm = Get-VM -Name $ClonedVM
 $snapshot = Get-Snapshot -vm $vm -Name "Base"
 $vmhost = Get-VMHost -Name "super-3.savannah.local"
-$ds = Get-Datastore -Name "datastore1"
+$ds = Get-Datastore -Name "datastore2"
 
 If ($Type -eq "F"){
         $linkedName = "{0}.linked" -f $vm.name
