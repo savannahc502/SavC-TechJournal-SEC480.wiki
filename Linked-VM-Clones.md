@@ -84,5 +84,10 @@ Connect-VIServer -Server vcenter.savannah.local
 ./VMClones.ps1 
 ```
 
+> [!NOTE]
+> When run, the script gives the Network Adapter "VM Network" by default. If changed to "480-interal," upon booting the VM it will grab an IP from the savannah.local DHCP. 
 
+Here is a screenshot of the Firewall VM being cloned as a Full VM clone: 
+
+<img width="786" height="725" alt="image" src="https://github.com/user-attachments/assets/5774dc03-980d-4374-a8af-2798b5b603a2" />
 
