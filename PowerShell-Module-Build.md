@@ -65,3 +65,38 @@ git push
 ```
 
 The .psm1 file is empty right now (because I used a simple `touch` command), but will eventual store the functions I create. 
+
+# Using VSCode to Write a Function 
+
+Exit PowerShell and remain in the Tech Journal Directory. Run `code` to open VSCode and select the Tech Journal directory: 
+
+<img width="1347" height="709" alt="image" src="https://github.com/user-attachments/assets/7a4fcb94-91fd-4de4-88a9-15ba4f61914e" />
+
+Test the functionality by creating a banner in `480-utils.psm1` using something similar to the below and save using `Ctrl + S `: 
+```
+function 480_banner()
+{
+    Write-Host "Hello 480 Besties!"
+}
+```
+
+Open the terminal using View > Terminal. Enter `pwd` and copy the current directory. Then, type `code $profile` within `pwsh` and enter this line into the profile file: 
+
+```
+$env:PSModulePath = $env:PSModulePath + ":/home/savannah_loc/SavC-TechJournal-SEC480/modules" 
+```
+
+`Ctrl + S` to save the file, close and reopen VSCode. In the terminal open `pwsh` and run $env:PSModulePath to check that it was saved properly. Example output: 
+
+<img width="1220" height="327" alt="image" src="https://github.com/user-attachments/assets/98ea3c95-b3ce-4231-a058-52611d9f955c" />
+
+Now, use the following command to import the 480-utils module and test the banner: 
+```
+Import-Module "/home/savannah_loc/SavC-TechJournal-SEC480/modules" -Force.
+480_banner
+```
+
+Example output of the banner working: 
+
+<img width="1222" height="161" alt="image" src="https://github.com/user-attachments/assets/de162b7c-be34-4f2c-89d9-be1aa59934f7" />
+
