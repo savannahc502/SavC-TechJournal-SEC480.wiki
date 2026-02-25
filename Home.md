@@ -26,3 +26,7 @@ The first milestone required setting up my own physical server, which included i
 [[SSO with VCenter]]
 
 [[Linked VM Clones]]
+
+# Milestone 5 and 6: Utils and Ansible 
+
+[[PowerShell Module Build]]
