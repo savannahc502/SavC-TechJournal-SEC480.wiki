@@ -92,7 +92,7 @@ $env:PSModulePath = $env:PSModulePath + ":/home/savannah_loc/SavC-TechJournal-SE
 
 Now, use the following command to import the 480-utils module and test the banner: 
 ```
-Import-Module "/home/savannah_loc/SavC-TechJournal-SEC480/modules" -Force.
+Import-Module "/home/savannah_loc/SavC-TechJournal-SEC480/modules" -Force
 480_banner
 ```
 
@@ -100,3 +100,41 @@ Example output of the banner working:
 
 <img width="1222" height="161" alt="image" src="https://github.com/user-attachments/assets/de162b7c-be34-4f2c-89d9-be1aa59934f7" />
 
+# Install PowerCLI and Check Connection 
+
+Run the following while still in the previous window to install PowerCLI. This gives PowerShell the ability to talk to vCenter — things like connecting, listing VMs, cloning, snapshots, etc: 
+```
+Install-Module -name VMware.PowerCLI -Scope CurrentUser
+```
+
+## Adding the 480_connect Function 
+
+Next, I went back into my module file (480-utils.psm1) and added my first automation function. This wraps the Connect-VIServer command and adds a quick check so it doesn’t try to reconnect if I’m already logged in.
+
+```
+function 480_connect([string] $server)
+{
+    $connect = $global:DefaultVIServer
+    if ($connect){
+        $msg = "Already connected to: {0}" -f $connect
+        Write-Host -ForegroundColor Green $msg
+    }else {
+        $conn = Connect-VIServer -Server $server
+        #if check fails, Connect-VIServer handles exception
+    }
+}
+```
+
+Save the file and run `Import-Module "/home/savannah_loc/SavC-TechJournal-SEC480/modules" -Force` again. Run the new module using the following command and proper parameter: 
+
+```
+480_connect -server "vcenter.savannah.local"
+``` 
+
+First run of the module: 
+
+<img width="1178" height="173" alt="image" src="https://github.com/user-attachments/assets/871e400b-a60e-49e3-8f9b-8e8995d0e344" />
+
+Second run (error handling): 
+
+<img width="1214" height="103" alt="image" src="https://github.com/user-attachments/assets/507d1757-a883-44e8-8528-2df880f75760" />
