@@ -56,6 +56,7 @@ New-ModuleManifest -Path .\480-utils.psd1 -Author "savannahc502" -RootModule '48
 
 This created the .psd1 file with all the default fields. The important part is that it points to the .psm1 file, which I created next:
 
+```
 touch 480-utils.psm1
 exit
 git add .
