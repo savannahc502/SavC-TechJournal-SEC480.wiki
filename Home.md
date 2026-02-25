@@ -30,3 +30,5 @@ The first milestone required setting up my own physical server, which included i
 # Milestone 5 and 6: Utils and Ansible 
 
 [[PowerShell Module Build]]
+
+[[Network and VyOS Provisioning with Ansible]]
