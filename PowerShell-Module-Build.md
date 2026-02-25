@@ -32,7 +32,14 @@ pwsh
 sudo snap install code --classic
 ```
 
-# PowerCLI and Utils Module
+# PowerCLI and Utils Module (Setup and Concepts) 
+
+A `PowerShell module` is essentially a packaged collection of functions, variables, and resources that can be imported and reused across scripts. `PowerCLI` (VMware’s PowerShell interface) provides the underlying cmdlets for interacting with vCenter, and the module can wrap the cmdlets into customized functions. 
+
+PowerShell modules follow a predictable structure:
+* A module folder (named the same as the module)
+* A module file (.psm1) that contains the functions
+* A module manifest (.psd1) that describes metadata about the module
 
 Now it's time to setup a directory for the Utils Module. While in Powershell (`pwsh`) and in the Tech Journal directory: 
 ```
@@ -45,9 +52,15 @@ cd ./480-utils/
 Now it's time to setup the Utils Module and Manifest: 
 ```
 New-ModuleManifest -Path .\480-utils.psd1 -Author "savannahc502" -RootModule '480-utils.psm'
+```
+
+This created the .psd1 file with all the default fields. The important part is that it points to the .psm1 file, which I created next:
+
 touch 480-utils.psm1
 exit
 git add .
 git commit -m "psm and manifest" 
 git push
 ```
+
+The .psm1 file is empty right now (because I used a simple `touch` command), but will eventual store the functions I create. 
