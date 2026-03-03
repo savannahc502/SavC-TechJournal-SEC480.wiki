@@ -138,3 +138,10 @@ First run of the module:
 Second run (error handling): 
 
 <img width="1214" height="103" alt="image" src="https://github.com/user-attachments/assets/507d1757-a883-44e8-8528-2df880f75760" />
+
+# Adding JSON and Driver Files 
+
+Now that the module can load, show a banner, and connect to vCenter, the next step is adding efficiency. Instead of hard‑coding things like VM names or networksdirectly into the script, the data can be stored in a `JSON file`. The JSON file will act as an “input” the module can read, holding information similar to variables, which makes it easier to update and reuse later.
+
+While the JSON file holds the data, the `driver file` tells the module what to do with that data.
+
