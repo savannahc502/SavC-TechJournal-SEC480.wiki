@@ -145,3 +145,24 @@ Now that the module can load, show a banner, and connect to vCenter, the next st
 
 While the JSON file holds the data, the `driver file` tells the module what to do with that data.
 
+[JSON File](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/480.json): 
+
+<img width="513" height="220" alt="image" src="https://github.com/user-attachments/assets/9baef53e-9573-43c9-9ebc-13e11fe1bac6" />
+
+[Driver File](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/480-driver.ps1): 
+
+<img width="794" height="295" alt="image" src="https://github.com/user-attachments/assets/b6e7137e-91a7-477b-929c-84b453430306" />
+
+# Writing the Get-480Config Function 
+
+The driver file currently does three things: 
+1. Imports the module
+2. Runs the Get-480Config function from 480-utils.psm1
+3. Connects to the vcenter server
+
+However, I have not actually written the Get-480Config function yet. The goal of this function will be to import the json file and its information and test the path for accuracy: 
+
+<img width="663" height="256" alt="image" src="https://github.com/user-attachments/assets/2bb6ff31-f47b-4e69-b606-5b606f40898f" />
+
+
+
