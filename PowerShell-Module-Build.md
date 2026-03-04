@@ -170,4 +170,54 @@ However, I have not actually written the Get-480Config function yet. The goal of
 
 # Writing the Select-VM Function
 
+With the JSON and driver file working, the next step was to add a function that lets me interactively choose a VM from a specific folder in vCenter. The folder name itself comes from the [JSON file](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/480.json) under `working folder`: 
+
+<img width="360" height="240" alt="image" src="https://github.com/user-attachments/assets/2d72ff51-5fb9-45f1-ab88-43748a969d2b" />
+
+In the [driver file](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/480-driver.ps1), I referenced that value through the $conf object created by Get-480Config:
+```
+Write-Host ""
+Write-Host "Now selecting a VM from the folder $($conf.working_folder)"
+Select-VM -folder $conf.working_folder
+```
+
+I added the following function to [480-utils.psm1](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/modules/480-utils/480-utils.psm1): 
+
+```
+function Select-VM([string] $folder)
+{
+    $select_vm = $null
+    try
+    {
+        $vms = Get-VM -Location $folder
+        $index = 1
+        foreach($vm in $vms)
+        {
+            Write-Host [$index] $vm.Name
+            $index += 1
+        }
+        $pick_index = Read-Host "Which index number do you wish to pick?"
+        if($pick_index -ge 1 -and $pick_index -le $vms.Count){
+            $select_vm = $vms[$pick_index -1]
+            Write-Host ""
+            Write-Host "You selected " $select_vm.Name -ForegroundColor "Green"
+            return $select_vm
+        }else{
+            Write-Host ""
+            Write-Host "Invalid input. Try again." -ForegroundColor "Yellow"
+        }
+    }
+    catch {
+        Write-Host ""
+        Write-Host "Invalid Folder: $folder" -ForegroundColor "Red"
+    }
+}
+```
+
+This function does the following: 
+* It takes a folder name as a parameter.
+* It lists all VMs inside that folder and numbers them.
+* It prompts me to choose a VM by index.
+* It returns the selected VM object so later functions can use it.
+* It also includes basic error handling if the folder doesn’t exist.
 
