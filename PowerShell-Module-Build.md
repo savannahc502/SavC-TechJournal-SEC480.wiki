@@ -1,6 +1,8 @@
 # Lab Introduction 
 This lab requires building a reusable PowerShell module for automating vSphere provisioning. I used PowerShell and PowerCLI inside VS Code to set up a basic module structure and then added functions for creating clones from a base snapshot. The goal was to make cloning something that can be done through a module instead of one‑off scripts. 
 
+I often work alongside Lily Pouliot during these labs, so any similarities in this lab come from co-working sessions and collaboration. 
+
 # Installing Git and VSCode
 
 On the xubuntu management vm (480-MGMT-Savannah): 
@@ -164,5 +166,8 @@ However, I have not actually written the Get-480Config function yet. The goal of
 
 <img width="663" height="256" alt="image" src="https://github.com/user-attachments/assets/2bb6ff31-f47b-4e69-b606-5b606f40898f" />
 
+<img width="513" height="102" alt="image" src="https://github.com/user-attachments/assets/48e6092f-4af7-4774-afa9-ede1ea05cc4c" />
+
+# Writing the Select-VM Function
 
 
