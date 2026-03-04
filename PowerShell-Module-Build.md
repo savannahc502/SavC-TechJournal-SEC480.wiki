@@ -221,3 +221,19 @@ This function does the following:
 * It returns the selected VM object so later functions can use it.
 * It also includes basic error handling if the folder doesn’t exist.
 
+Running the driver file looks like this now: 
+
+<img width="585" height="415" alt="image" src="https://github.com/user-attachments/assets/8dadd103-bac8-43fa-bf2a-8c678a16572c" />
+
+# Creating the Linked and Full Clone Functions 
+
+The lab instructions conclude with requesting that the two new functions be created in the 480-utils.psm1 module: one to create a linked clone, and one to create a full clone. 
+
+Create a linked or full clone requirements: 
+* Note, a full clone should be made from the "Base Snapshot" (which implies you create a temporary linked clone). This is ideal for "live systems" that have a base snapshot in them, like Server 2019 or VyOS.
+* A linked clone from the "Base" snapshot
+
+Parameters that need to be gathered either interactively (Read-Host) or via the configuration file: 
+* The ESXi server on which this clone is to run
+* The datastore where the clone should be stored
+* The name of the new clone
