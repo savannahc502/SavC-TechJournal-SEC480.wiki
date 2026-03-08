@@ -2,7 +2,7 @@
 
 This milestone focused on extending my [existing 480‑utils PowerShell module](https://github.com/savannahc502/SavC-TechJournal-SEC480/wiki/PowerShell-Module-Build) to support network provisioning and VM management for a new segmented environment called BlueX. The idea is to automate both the virtual networking setup in vSphere and the post‑provisioning configuration using Ansible. I continued working in VS Code and PowerCLI, building new module functions for virtual switch creation, IP retrieval, VM power control, and network adapter changes.
 
-# BlueX Networking 
+# Networking Functions 
 
 The first part of the milestone required creating a new virtual switch and port group for the BlueX environment. This meant extending my 480‑utils module with a new function (I named mine New-Network) that uses PowerCLI to create both components.
 
@@ -67,3 +67,7 @@ function Get-IP()
         return
     }
 ```
+
+## Demo Video 
+
+# BlueX-fw and More Utility Functions
