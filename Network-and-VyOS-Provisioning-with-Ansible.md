@@ -66,6 +66,27 @@ function Get-IP()
         Write-Host "No network adapters found on the VM." -ForegroundColor Yellow
         return
     }
+
+    # Get the MAC and IP
+    $mac = $adapter.MacAddress
+    $ip = $vm.Guest.IPAddress
+
+    # If there's multiple IPs, select the first
+    if ($ip -is [array]){
+        $ip = $ip[0]
+    }
+
+    # If there's no IP, tell the user 
+    if (-not $ip){
+        Write-Host "No IP addresses found" -ForegroundColor Yellow
+    }
+
+    # Final information
+    Write-Host ""
+    Write-Host "VM Name: $vmName" -ForegroundColor Green
+    Write-Host "Mac Address: $mac" -ForegroundColor Green
+    Write-Host "IP Address: $ip" -ForegroundColor Green
+}
 ```
 
 ## Demo Video 
