@@ -236,6 +236,12 @@ Then verify SSH works:
 ssh vyos@10.0.17.102
 ```
 
+SSH Keygen: 
+```
+ssh-keygen -t ed25519
+ssh-copy-id vyos@192.168.X.X
+```
+
 Then ping all the hosts in the inventory file: 
 ```
 ansible -i hosts all -m ping
