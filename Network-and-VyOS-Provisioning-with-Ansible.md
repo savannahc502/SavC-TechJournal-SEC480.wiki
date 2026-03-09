@@ -193,6 +193,10 @@ At this point, I decided to revamp my driver file because the code was starting 
 
 ## Demo Video 02
 
+
+https://github.com/user-attachments/assets/86aeb64e-d4d5-4ac2-902f-77d3c9aed37a
+
+
 # Ansible Install and Ping
 
 The final part of the milestone was installing Ansible on my management VM and running my first Ansible ping.
