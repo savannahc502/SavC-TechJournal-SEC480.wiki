@@ -282,4 +282,7 @@ ansible -i hosts blue -m vyos.vyos.vyos_facts --ask-pass
 
 ## Demo Video 03
 
+https://github.com/user-attachments/assets/84c7dd3a-98de-4332-9abd-c55b7c49f2c1
+
+
 # Concluding Demo Video 
