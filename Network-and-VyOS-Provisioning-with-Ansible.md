@@ -194,3 +194,24 @@ At this point, I decided to revamp my driver file because the code was starting 
 ## Demo Video 02
 
 # Ansible Install and Ping
+
+The final part of the milestone was installing Ansible on my management VM and running my first Ansible ping.
+
+## Ansible Dependencies 
+
+I referenced https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies for the installation of Ansible dependencies. I completed most of this in previous labs, but it's good to check that they are all set. 
+
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+```
+
+```
+cat >> ~/.ansible.cfg << EOF                                                               
+[defaults]
+host_key_checking = false
+EOF
+```
