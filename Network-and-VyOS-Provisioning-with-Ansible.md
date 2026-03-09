@@ -242,9 +242,38 @@ ssh-keygen -t ed25519
 ssh-copy-id vyos@192.168.X.X
 ```
 
-Then ping all the hosts in the inventory file: 
+## Troubleshooting Ansible Ping
+
+The ping command that I originally tried was NOT working: 
 ```
 ansible -i hosts all -m ping
 ```
+
+At first, I was getting failed to connect via SSH. After changing the command to be:
+```
+ansible -i hosts blue -m ping --ask-pass -vvv
+```
+
+The connection was successful but the ping was not successful. This is when I gave my error message to Copilot AI to help troubleshoot. After trying mutiple solutions, it was concluded that all my networking and ansible setup was correct. However, running commands to VyOS kept failing because it (the OS) does not support: 
+* does not support Python
+* does not support raw module execution
+* does not support normal shell commands
+* does not support vbash -c from non-interactive SSH
+* does not support cli-shell-api from non-interactive SSH
+
+Instead, "VyOS requires the VyOS Ansible collection and network_cli connection" (Copilot, 2026). 
+
+My final host file entry read: 
+```
+[blue]
+blueX-fw ansible_host=10.0.17.102 ansible_user=vyos ansible_network_os=vyos.vyos.vyos ansible_connection=network_cli
+```
+
+... and the command to test connectivity was: 
+```
+ansible -i hosts blue -m vyos.vyos.vyos_facts --ask-pass
+```
+
+<img width="1072" height="446" alt="image" src="https://github.com/user-attachments/assets/b06b9cee-0500-4d0c-869f-f7afd14ccb06" />
 
 ## Demo Video 03
