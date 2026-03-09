@@ -215,3 +215,30 @@ cat >> ~/.ansible.cfg << EOF
 host_key_checking = false
 EOF
 ```
+
+## Ansible Ping Setup
+
+First to setup ansible, create a folder and an inventory file: 
+```
+mkdir -p ~/ansible
+cd ~/ansible
+touch hosts
+```
+
+In my inventory file, I added: 
+```
+[blue]
+blueX-fw ansible_host=10.0.17.102 ansible_user=vyos
+```
+
+Then verify SSH works: 
+```
+ssh vyos@10.0.17.102
+```
+
+Then ping all the hosts in the inventory file: 
+```
+ansible -i hosts all -m ping
+```
+
+## Demo Video 03
