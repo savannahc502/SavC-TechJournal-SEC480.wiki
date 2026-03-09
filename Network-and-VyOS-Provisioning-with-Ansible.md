@@ -89,6 +89,108 @@ function Get-IP()
 }
 ```
 
-## Demo Video 
+## Demo Video 01
+
+https://github.com/user-attachments/assets/9c754e4f-7bc0-4bb6-8e73-e75fc5fe1d4f
 
 # BlueX-fw and More Utility Functions
+
+First, I used my `New-480Clone` function to deploy a new linked clone of my firewall to the BlueX network with the name `blueX-fw`. Screenshots from running the function are below. I am leaving the VM powered off for now. 
+
+<img width="743" height="498" alt="image" src="https://github.com/user-attachments/assets/7b9af670-2d6f-490d-9702-b98810620912" />
+
+## Start and Stop VM Function 
+
+Next task was to create a function in the 480-utils module that allows for the user to start or stop a VM at will. 
+
+[Code](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/modules/480-utils/480-utils.psm1): 
+```
+function StartStop-Box(){
+    # Select VM
+    $box = Select-VM
+    if (-not $box){
+        Write-Host "No VM selected." -ForegroundColor Yellow
+    }
+    
+    # Select a stop or start option
+    Write-Host "The selected VM is $($box.Name)" -ForegroundColor Green
+    Write-Host "1) Start VM"
+    Write-Host "2) Stop VM"
+    $option = Read-Host "Choose Start or Stop (1-2)"
+
+    # Start or Stop or Invalid
+    switch ($option){
+        "1" {
+            Write-Host "Starting VM..." -ForegroundColor Cyan
+            Start-VM -VM $box -Confirm:$false
+            Write-Host "VM started." -ForegroundColor Green
+        }
+        "2" {
+            Write-Host "Stopping VM..." -ForegroundColor Cyan
+            Stop-VM -VM $box -Confirm:$false
+            Write-Host "VM stopped." -ForegroundColor Green
+        }
+        default {
+            Write-Host "Invalid." -ForegroundColor Red
+        }
+    }
+}
+```
+
+This part of the lab wasn’t too difficult, and I’ve actually started to really enjoy using the `switch loop` - something I picked up from Natalie Eckles. I also rely on my `Select-VM` function instead of having the user manually type a VM name, which has made the workflow much smoother. I updated the function so it now lists the available folders first and then shows the VMs inside the selected folder, which has made selecting the correct VM much easier and more reliable.
+
+## Set Network Adapter 
+
+Next task was to create a function in the 480-utils module that allows for the user to set the network adapters on a VM. 
+
+[Code](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/modules/480-utils/480-utils.psm1): 
+```
+function Set-Network() {
+    # Select
+    $selected_vm = Select-VM
+    if (-not $selected_vm) {
+        Write-Host "No VM selected." -ForegroundColor Yellow
+        return
+    }
+    
+    # Get VM host and adapters and port groups
+    $vmhost = $selected_vm.VMHost
+    $all_adapters = Get-NetworkAdapter -VM $selected_vm
+    $networks = Get-VirtualPortGroup -VMHost $vmhost
+    
+    # Display networks
+    Write-Host "Available Networks:" -ForegroundColor Cyan
+    $net_index = 1
+    foreach ($network in $networks) {
+        Write-Host "[$net_index] $($network.Name)"
+        $net_index++
+    }
+    # Loop through each adapter
+    :adapterLoop foreach ($adapter in $all_adapters) {
+        Write-Host "Configuring Adapter: $($adapter.Name)" -ForegroundColor Yellow
+        Write-Host "0 or [Enter] = Leave disconnected."
+        $index_selected = Read-Host "Choose network index (0-$($networks.Count))"
+        # Skip 
+        if ($index_selected -eq "" -or $index_selected -eq 0) {
+            Write-Host "Skipping adapter..." -ForegroundColor Yellow
+            continue adapterLoop
+        }
+        # Validate 
+        if ($index_selected -lt 1 -or $index_selected -gt $networks.Count) {
+            Write-Host "Selection out of range." -ForegroundColor Red
+            continue adapterLoop
+        }
+        # Apply 
+        $selected_net = $networks[$index_selected - 1].Name
+        Write-Host "Setting adapter to network: $selected_net" -ForegroundColor Cyan
+        $adapter | Set-NetworkAdapter -NetworkName $selected_net -StartConnected:$true -Confirm:$false
+    }
+    Write-Host "Network configuration complete." -ForegroundColor Green
+}
+```
+
+At this point, I decided to revamp my driver file because the code was starting to feel clunky, and I had too many options that I was either commenting out or skipping over. Reworking it took some time, but I pulled ideas from the menu systems I wrote in my previous Python and SysAdmin classes, which made the redesign much cleaner and easier to navigate.
+
+## Demo Video 02
+
+# Ansible Install and Ping
