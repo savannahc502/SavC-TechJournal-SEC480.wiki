@@ -17,5 +17,6 @@ In order to complete the lab in Lily's environment, I need my own management box
 We used her [utils module](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/Modules/480-Utils/480-Utils.psm1) to create a clone of her already existing management VM to issue the new one. 
 
 <img width="1689" height="614" alt="image" src="https://github.com/user-attachments/assets/009bfa83-9075-4a4b-9523-4324e7899928" />
+
 * The clone needed to have the adapter changed to 480-internal 
 * IP Address automatically assigned to 192.168.3.53
