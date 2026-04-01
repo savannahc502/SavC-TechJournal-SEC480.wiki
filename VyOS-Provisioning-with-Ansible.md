@@ -36,3 +36,34 @@ We then used the module to deploy a `linked` clone of the base firewall VM and s
 Next, I manually changed the new 480-MGMT-Sav ubuntu box to have the hostname `480-MGMT-Sav` and manually set the IP Address to `10.0.17.101`. A matching DNS forward/reverse lookup was created for it too. 
 
 <img width="1576" height="497" alt="image" src="https://github.com/user-attachments/assets/5c2045b1-22b2-4682-ab13-98777c4c8fb8" />
+
+# Dependencies
+
+I then started to prep the management box for ansible and vscode: 
+
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+```
+
+Once ansible is installed, the configuration file for it needs to be edited to set host key checks to false. Add the following to the end of /etc/ansible/ansible.cfg:
+```
+[defaults]
+host_key_checking = false
+```
+
+Some more dependencies for PowerCLI: 
+```
+sudo apt install remmina onboard
+sudo snap install code --classic
+sudo snap install powershell --classic
+pwsh
+Write-Host $PSVersionTable
+Install-Module VMware.PowerCLI -Scope CurrentUser
+Get-Module VMware.PowerCLI -ListAvailable
+Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
+Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
+```
