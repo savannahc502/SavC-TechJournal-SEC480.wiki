@@ -92,4 +92,11 @@ cat ~/.ssh/id_ed25519.pub
 
 In GitHub: Click on the profile > Settings > SSH and GPG Keys > New SSH key > Paste output of previous cat command > Select Add SSH Key
 
-
+```
+cd SavC-TechJournal-SEC480
+git remote set-url origin git@github.com:savannahc502/SavC-TechJournal-SEC480.git
+git add .
+git commit -m "test"
+git push
+```
+Exit PowerShell and remain in the Tech Journal Directory. Run code to open VSCode and select the Tech Journal directory:
