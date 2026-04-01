@@ -34,3 +34,13 @@ The first milestone required setting up my own physical server, which included i
 [[Network and VyOS Provisioning with Ansible]]
 
 [[VyOS Provisioning with Ansible]]
+
+# Milestone 7: Deploying and Post Provisioning of BlueX Linux Servers
+
+[[Deploying and Post Provisioning of PurpleX Linux Servers]]
+
+[[Ansible Decode]]
+
+# Milestone 8: Putting the Sec in DevSecOps
+
+[[SIEM Deployment]]
