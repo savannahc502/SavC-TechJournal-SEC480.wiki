@@ -77,3 +77,19 @@ Get-VM
 ```
 
 <img width="576" height="644" alt="image" src="https://github.com/user-attachments/assets/945e09ee-319d-462a-9e20-815c5ee43112" />
+
+# Installing Git and VSCode
+
+```
+sudo apt install git 
+git config --global user.name "savannahc502" 
+git config --global user.email "savannah.ciak@mymail.champlain.edu"
+cd ~
+git clone "https://github.com/savannahc502/SavC-TechJournal-SEC480.git"
+ssh-keygen -t ed25519 -C "savannah.ciak@mymail.champlain.edu"
+cat ~/.ssh/id_ed25519.pub
+```
+
+In GitHub: Click on the profile > Settings > SSH and GPG Keys > New SSH key > Paste output of previous cat command > Select Add SSH Key
+
+
