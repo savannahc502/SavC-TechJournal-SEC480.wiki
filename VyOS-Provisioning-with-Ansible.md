@@ -122,3 +122,13 @@ Test the connection between the `purplex-fw` and the `480-MGMT-Sav`:
 
 Time to make the ansible script, found at [vyos-config.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/vyos/vyos-config.yml). 
 
+Now we can iteratively test the script and edit as needed. To run it, in VSCode open up a terminal in the github directory and use the `pwsh` command to enter PS CLI. 
+- First run: I had to fix where I was pointing the script to look for the config.boot.j2 file. 
+- Second run: The "Commit Configuration" task failed. I tried adding a "Enter configuration mode" task 
+- Third run: The "Enter configuration" task worked but commit failed again. Tried commenting out the enter, commit, and save configuration tasks.
+
+Fourth run output: 
+<img width="962" height="537" alt="image" src="https://github.com/user-attachments/assets/75e00c5f-4b6b-47a3-ad9f-5ad597b8d9af" />
+
+
+ 
