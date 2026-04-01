@@ -119,3 +119,6 @@ Test the connection between the `purplex-fw` and the `480-MGMT-Sav`:
 <img width="624" height="308" alt="image" src="https://github.com/user-attachments/assets/87f8516e-8508-4735-ab24-c01db52d6126" />
 
 *** 
+
+Time to make the ansible script, found at [vyos-config.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/vyos/vyos-config.yml). 
+
