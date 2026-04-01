@@ -34,3 +34,5 @@ We then used the module to deploy a `linked` clone of the base firewall VM and s
 ***
 
 Next, I manually changed the new 480-MGMT-Sav ubuntu box to have the hostname `480-MGMT-Sav` and manually set the IP Address to `10.0.17.101`. A matching DNS forward/reverse lookup was created for it too. 
+
+<img width="1576" height="497" alt="image" src="https://github.com/user-attachments/assets/5c2045b1-22b2-4682-ab13-98777c4c8fb8" />
