@@ -20,3 +20,15 @@ We used her [utils module](https://github.com/LPouliot/Senior-Spring-SEC-480-01-
 
 * The clone needed to have the adapter changed to 480-internal 
 * IP Address automatically assigned to 192.168.3.53
+
+We then used Lily's mangement box and module to create a new virtual switch and port group for `purplex`. 
+
+<img width="1635" height="498" alt="image(4)" src="https://github.com/user-attachments/assets/09bc0a84-354e-4b7f-ad78-fca3e9793cc2" />
+
+<img width="1365" height="429" alt="image(5)" src="https://github.com/user-attachments/assets/bd7b575a-d116-470c-8f19-6fc48a1dc69d" />
+
+We then used the module to deploy a `linked` clone of the base firewall VM and set the second network adapter to the `purplex-port`. 
+
+<img width="1713" height="672" alt="image" src="https://github.com/user-attachments/assets/8688d8db-0b43-4027-a93d-c78f668f5dc8" />
+
+
