@@ -99,4 +99,23 @@ git add .
 git commit -m "test"
 git push
 ```
-Exit PowerShell and remain in the Tech Journal Directory. Run code to open VSCode and select the Tech Journal directory:
+Exit PowerShell and remain in the Tech Journal Directory. Run code to open VSCode and select the Tech Journal directory. 
+
+# VyOS Provisioning with Ansible
+
+Now, it's time to complete the lab as intended. First, take a snapshot of `purplex-fw` and `480-MGMT-Sav` marked as something like `pre-ansible.`
+
+Then, copy the configuration file from the previous firewall (in this case I used Lily's from [here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/inventories/files/vyos/config.boot.j2)) and save it to it's own folder under Ansible. This file was originally copied from the demo video for the lab. 
+
+Since the new [config.boot.j2](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/vyos/config.boot.j2) file uses curly brackets as variable placeholders, we need to create a text file that holds the specific configuration settings we want to deploy onto `purplex-fw`. This file is [fw-purple1-vars.txt](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/vyos/fw-purple1-vars.txt).
+
+***
+In order to complete that file, we need to first log into the purplex-fw and assign it a temporary IP address. This is because we cannot run Ansible against a VM without IP connection! 
+
+<img width="793" height="551" alt="image" src="https://github.com/user-attachments/assets/bd946e80-f2c2-4578-9530-7f5e4262b9f6" />
+
+Test the connection between the `purplex-fw` and the `480-MGMT-Sav`: 
+
+<img width="624" height="308" alt="image" src="https://github.com/user-attachments/assets/87f8516e-8508-4735-ab24-c01db52d6126" />
+
+*** 
