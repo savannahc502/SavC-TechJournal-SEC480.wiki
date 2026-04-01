@@ -67,3 +67,13 @@ Get-Module VMware.PowerCLI -ListAvailable
 Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
 Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 ```
+
+# Test Connectivity to VCenter
+
+```
+pwsh
+Connect-VIServer -Server vcenter.lily.local
+Get-VM
+```
+
+<img width="576" height="644" alt="image" src="https://github.com/user-attachments/assets/945e09ee-319d-462a-9e20-815c5ee43112" />
