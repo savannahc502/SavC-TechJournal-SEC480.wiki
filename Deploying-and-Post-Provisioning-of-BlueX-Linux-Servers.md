@@ -82,3 +82,9 @@ The playbook for setting up DHCP with a pool on the BlueX firewall is stored in 
 
 To run the playbook: 
 `ansible-playbook -i inventories/milestone_7_dhcp.yml --ask-pass vyos-blue-dhcp.yml`
+
+<img width="814" height="518" alt="image" src="https://github.com/user-attachments/assets/1c6a5754-46a2-40f3-aae6-f468ee04ab04" />
+
+After commenting out the line `"set service dhcp-server global-parameters \"local-address {{ lan_ip }}\""` that kept causing our script to fail, it finally worked: 
+
+<img width="814" height="518" alt="image" src="https://github.com/user-attachments/assets/06d507b0-737a-44e2-988c-da9251f99f59" />
