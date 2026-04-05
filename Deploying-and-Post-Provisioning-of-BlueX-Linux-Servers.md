@@ -1,0 +1,31 @@
+# Note on Collaboration
+Following the mayhem of [Milestone 6](https://github.com/savannahc502/SavC-TechJournal-SEC480/wiki/VyOS-Provisioning-with-Ansible) where my hard drive failed for no apparent good reason, I worked with [Lily Pouliot](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9009) to complete this Milestone. This means we wrote the scripts together, deployed VMs on the BlueX network, and recorded the proof video together. 
+
+While we could do a second run of the deployment on the purple network, we wanted to make sure to conserve enough memory space on the ESXi host for the rest of the semester's milestones. To compensate the fact that we are working together, we will be completing an extra component for [Milestone 8](https://github.com/savannahc502/SavC-TechJournal-SEC480/wiki/SIEM-Deployment) later. 
+
+# Lab Introduction
+In Milestone 7, we focused on deploying and configuring five Linux servers on the BlueX network. This included setting up three Rocky Linux machines and two Ubuntu machines on a DHCP‑enabled LAN, adjusting network settings on fw‑blue1, and using Ansible to automate both provisioning and post‑provisioning tasks. The work covered everything from creating a Rocky base VM, configuring DHCP and routing, and cloning new Rocky hosts, to applying static IPs, hostnames, SSH keys, and sudo rules through Ansible. By the end of this milestone, all five Linux servers were deployed, configured, and fully integrated into the BlueX environment.
+
+# Base Rocky VM
+
+First, we needed to create a Rocky 9.1 Base VM. 
+* Download the [Rocky Linux Minimal ISO](https://rockylinux.org/download) (make sure to choose the minimal option).
+* When creating the VM in ESXi, ensure the disk is thin provisioned.
+* The steps for creating a VM follow the same process outlined in [Milestone 1](https://github.com/savannahc502/SavC-TechJournal-SEC480/wiki/Firewall-VyOS-and-Ubuntu-VM-Setup).
+* Upload the Rocky Linux ISO to the DataStorage folder before starting the VM creation.
+
+VM Specs
+* Guest OS: Linux – Rocky Linux (64‑bit)
+* Datastore: Datastore 2
+* CPU: 2 vCPUs
+* Memory: 3 GB
+* Disk: 25 GB (Thin Provision)
+* Network Adapter 1: 480‑Internal
+
+Once the VM was deployed, `nmtui` was used to manually set the networking settings: 
+* IPv4 10.0.17.110
+* Gateway 10.0.17.2
+* DNS 10.0.17.4 
+* Search Domain lily.local
+* Hostname 480-ROCKY-lily
+* Commands from this lab provided [script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh) were used to sysprep the VM 
