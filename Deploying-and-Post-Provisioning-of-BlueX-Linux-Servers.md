@@ -78,4 +78,4 @@ service {
 
 ## Ansible Playbook Run: BlueX DHCP
 
-The playbook for setting up DHCP with a pool on the BlueX firewall is stored in [SavC-TechJournal-SEC480/ansible/vyos-blue-dhcp.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/vyos-blue-dhcp.yml) and connects to the inventory file [SavC-TechJournal-SEC480/ansible/inventories/milestone_7_dhcp.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_7_dhcp.yml). 
+The playbook for setting up DHCP with a pool on the BlueX firewall is stored in [ansible/vyos-blue-dhcp.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/vyos-blue-dhcp.yml) and connects to the inventory file [ansible/inventories/milestone_7_dhcp.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_7_dhcp.yml). 
