@@ -83,10 +83,8 @@ The playbook for setting up DHCP with a pool on the BlueX firewall is stored in 
 To run the playbook: 
 `ansible-playbook -i inventories/milestone_7_dhcp.yml --ask-pass vyos-blue-dhcp.yml`
 
-<img width="814" height="518" alt="image" src="https://github.com/user-attachments/assets/1c6a5754-46a2-40f3-aae6-f468ee04ab04" />
-
 After commenting out the line `"set service dhcp-server global-parameters \"local-address {{ lan_ip }}\""` that kept causing our script to fail, it finally worked: 
 
-<img width="814" height="518" alt="image" src="https://github.com/user-attachments/assets/06d507b0-737a-44e2-988c-da9251f99f59" />
+<img width="387" height="257" alt="image" src="https://github.com/user-attachments/assets/2482fa96-8869-478f-a2c0-bfa4ce8b49a8" />
 * Therefore, the only setting that is missing from this configuration as compared to the example in the lab is `global-parameters "local-address 10.0.5.2"`
 * Additionally, our DNS/AD/DHCP server IP is 10.0.17.4 rather than 10.0.5.5 (this difference was noted in lab instructions) 
