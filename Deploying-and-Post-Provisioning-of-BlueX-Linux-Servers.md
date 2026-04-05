@@ -94,8 +94,22 @@ After commenting out the line `"set service dhcp-server global-parameters \"loca
 
 After doing some research, I found out why I think the lab's example of including the global-parameters "local-address 10.0.5.2" directive fails. The VyOS version used in our environment only supports global-parameters as a raw dhcpd.conf text field, not as a structured VyOS command. Because local-address is not valid dhcpd.conf syntax, VyOS rejects the configuration with a warning that incorrect parameters may crash the DHCP server. As a result, this line cannot be applied on this version of VyOS and is safely omitted. The DHCP server functions correctly without it.
 
+# ESXi License Stopped Working 😐
+Of course, our troubles never end. We followed the [documented steps](https://github.com/seraphimgerber/SEC-480-Advanced-Topics-in-Cyber-Security/wiki/Extending-ESXi-Host-Trial-License) for resetting the ESXi trial license, and at first things looked promising:
+* The host showed a new 60‑day expiration date when checked via vim-cmd.
+* However, when we tried to re‑add the host to vCenter, it still refused with an alert saying the license was not valid for this operation.
+
+Even after rebooting the VCSA and restarting services, vCenter continued to reject the host.
+
+After some digging, we concluded that the host and vCenter were still out of sync on license state. We ended up applying a different evaluation key so vCenter would accept the host again.
+* We referenced a publicly posted list of VMware evaluation keys here:
+* https://gist.github.com/Nyquist-CABJ/da70399eee8bdce0043858614ab22885
+
+Once we applied a fresh evaluation key, vCenter immediately accepted the host and everything started working again.
+
 # 480-Utils for Deploying Linked Clones on Blue Network
 
 Using one of our 480-utils modules, we have to create 3 Rocky linked clones that land on the BlueX network, picking up a DHCP address. The first deliverable video will show the use of our Get-IPs function to display the DHCP assigned ips of Rocky 1 - 3. 
+
 
 
