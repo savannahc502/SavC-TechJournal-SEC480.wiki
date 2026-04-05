@@ -37,7 +37,7 @@ The first milestone required setting up my own physical server, which included i
 
 # Milestone 7: Deploying and Post Provisioning of BlueX Linux Servers
 
-[[Deploying and Post Provisioning of PurpleX Linux Servers]]
+[[Deploying and Post Provisioning of BlueX Linux Servers]]
 
 [[Ansible Decode]]
 
