@@ -44,4 +44,35 @@ set protocols static route 10.0.5.0/24 next-hop 10.0.17.200/24
 
 # Ansible for DHCP Pool on bluex-fw
 
+Use an Ansible playbook to configure the DHCP pool on fw‑blue1.
+
+For this milestone, we have to: 
+* Use a .yml inventory file instead of .txt (more scalable and structured).
+* Use Ansible VyOS modules:
+  * vyos_command → run commands like show version.
+  * vyos_config → add/remove configuration lines.
+
+For setting this DHCP pool, the lab provided a guide for building Ansible tasks:
+```
+service {
+    dhcp-server {
+        global-parameters "local-address 10.0.5.2"
+        shared-network-name BLUE1 {
+            authoritative
+            subnet 10.0.5.0/24 {
+                default-router 10.0.5.2
+                domain-name blue1.local
+                lease 86400
+                name-server 10.0.5.5
+                range BLUE1--POOL {
+                    start 10.0.5.75
+                    stop 10.0.5.125
+                }
+            }
+        }
+    }
+}
+```
+* Each line corresponds to a VyOS set command.
+  * Example: `set service dhcp-server shared-network-name BLUE1 subnet 10.0.5.0/24 lease 86400` 
 
