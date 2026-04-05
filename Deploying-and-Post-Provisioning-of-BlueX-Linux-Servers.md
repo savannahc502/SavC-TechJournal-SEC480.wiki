@@ -96,4 +96,6 @@ After doing some research, I found out why I think the lab's example of includin
 
 # 480-Utils for Deploying Linked Clones on Blue Network
 
+Using one of our 480-utils modules, we have to create 3 Rocky linked clones that land on the BlueX network, picking up a DHCP address. The first deliverable video will show the use of our Get-IPs function to display the DHCP assigned ips of Rocky 1 - 3. 
+
 
