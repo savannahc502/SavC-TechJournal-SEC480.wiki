@@ -93,3 +93,5 @@ After commenting out the line `"set service dhcp-server global-parameters \"loca
 # Explanation of failed `global-parameters`
 
 After doing some research, I found out why I think the lab's example of including the global-parameters "local-address 10.0.5.2" directive fails. The VyOS version used in our environment only supports global-parameters as a raw dhcpd.conf text field, not as a structured VyOS command. Because local-address is not valid dhcpd.conf syntax, VyOS rejects the configuration with a warning that incorrect parameters may crash the DHCP server. As a result, this line cannot be applied on this version of VyOS and is safely omitted. The DHCP server functions correctly without it.
+
+# 480-Utils for Deploying Linked Clones on Blue Network. 
