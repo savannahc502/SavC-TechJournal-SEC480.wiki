@@ -29,3 +29,19 @@ Once the VM was deployed, `nmtui` was used to manually set the networking settin
 * Search Domain lily.local
 * Hostname 480-ROCKY-lily
 * Commands from this lab provided [script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh) were used to sysprep the VM 
+
+# Static Route for BlueX
+
+Next, we needed to SSH into 480-FW and create a static route that allows 480-WAN traffic destined to BlueX network's IP space (10.0.5.0/24) to be routed to the fw-blue1's eth0 interface.
+
+<img width="549" height="352" alt="image" src="https://github.com/user-attachments/assets/0e838a28-4113-4cf7-8f8e-0ad27fa3b0ed" />
+
+```
+set protocols static route 10.0.5.0/24 next-hop 10.0.17.200/24
+```
+
+<img width="404" height="168" alt="image" src="https://github.com/user-attachments/assets/c402cb29-d415-4858-bec7-89c6c2941483" />
+
+# Ansible for DHCP Pool on bluex-fw
+
+
