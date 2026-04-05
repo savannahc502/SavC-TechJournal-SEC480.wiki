@@ -111,5 +111,31 @@ Once we applied a fresh evaluation key, vCenter immediately accepted the host an
 
 Using one of our 480-utils modules, we have to create 3 Rocky linked clones that land on the BlueX network, picking up a DHCP address. The first deliverable video will show the use of our Get-IPs function to display the DHCP assigned ips of Rocky 1 - 3. 
 
+In Savannah's [480-utils.psm1](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/modules/480-utils/480-utils.psm1) file, we added to the `New-480Clone` function. This included the ability to create multiple linked clones at once: 
+```
+    if ($CloneType -eq "L") {
+    # Ask how many linked clones to create
+    $count = Read-Host "How many linked clones would you like to create?"
+    if (-not ($count -as [int]) -or $count -lt 1) {
+        Write-Host "Invalid number entered. Must be a positive integer." -ForegroundColor Red
+        return
+    }
 
+    # Loop to create the requested number of clones
+    for ($i = 1; $i -le $count; $i++) {
+        $NewName = "{0}-{1}" -f $CloneName, $i
+        Write-Host "Creating linked clone '$NewName'..." -ForegroundColor Cyan
+        # Create linked clone
+        $linkedvm = New-VM -LinkedClone -Name $NewName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+        # Apply network settings
+        $linkedvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName $NetworkName -Confirm:$false
+        # Move to output folder
+        Move-VM -VM $linkedvm -InventoryLocation (Get-Folder -Name $OutputFolder)
+        Write-Host "Linked clone '$NewName' created successfully." -ForegroundColor Green
+    }
+```
+
+This was successful. Once deployed, the VMs just had to be turned on, and they automatically grabbed a DHCP IP address within the BlueX IP range. 
+
+## Deliverable 1 Demo Video
 
