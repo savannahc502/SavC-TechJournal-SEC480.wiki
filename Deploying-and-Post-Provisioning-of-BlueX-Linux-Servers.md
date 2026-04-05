@@ -76,3 +76,6 @@ service {
 * Each line corresponds to a VyOS set command.
   * Example: `set service dhcp-server shared-network-name BLUE1 subnet 10.0.5.0/24 lease 86400` 
 
+## Ansible Playbook Run: BlueX DHCP
+
+The playbook for setting up DHCP with a pool on the BlueX firewall is stored in [SavC-TechJournal-SEC480/ansible/vyos-blue-dhcp.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/vyos-blue-dhcp.yml) and connects to the inventory file [SavC-TechJournal-SEC480/ansible/inventories/milestone_7_dhcp.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_7_dhcp.yml). 
