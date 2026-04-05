@@ -81,4 +81,4 @@ service {
 The playbook for setting up DHCP with a pool on the BlueX firewall is stored in [ansible/vyos-blue-dhcp.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/vyos-blue-dhcp.yml) and connects to the inventory file [ansible/inventories/milestone_7_dhcp.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_7_dhcp.yml). 
 
 To run the playbook: 
-`ansible-playbook -i inventories/milestone_7_dhcp.yml` --ask-pass vyos-blue-dhcp.yml`
+`ansible-playbook -i inventories/milestone_7_dhcp.yml --ask-pass vyos-blue-dhcp.yml`
