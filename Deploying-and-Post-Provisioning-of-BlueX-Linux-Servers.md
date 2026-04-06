@@ -148,3 +148,12 @@ https://github.com/user-attachments/assets/bde2aad4-8172-47cb-a6ac-e6b32f085bc5
 
 
 # Post Provisioning Ubuntu 1-2 with Ansible
+
+First, create a keypair in bash on the management VM (480-MGMT-Sav): 
+```
+ssh-keygen -t rsa -b 4096 -C "admin key"
+```
+
+Next, we need an inventory file for the configuration values we want on the two Ubuntu VMs, and a playbook to execute the provisioning. 
+* Inventory file: [milestone_7_ubuntu.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_7_ubuntu.yml)
+* Playbook file:  [ubuntu-blue.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/ubuntu-blue.yml)
