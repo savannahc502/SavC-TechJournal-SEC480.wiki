@@ -142,14 +142,13 @@ This was successful. Once deployed, the VMs just had to be turned on, and they a
 
 https://github.com/user-attachments/assets/bde2aad4-8172-47cb-a6ac-e6b32f085bc5
 
-
 # Post Provisioning Rocky-1-3 with Ansible
+
+Lily spearheaded writing the scripts for Rocky provisioning (deliverable two), while I focused on Ubuntu provisioning (deliverable three). Her original notes can be found in her documentation [here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9009#post-provisioning-rocky-1-3-with-ansible). 
 
 ## Deliverable 2 Demo Video
 
-
 https://github.com/user-attachments/assets/627fce55-709a-4f97-a2ba-9d81040f7e93
-
 
 
 # Post Provisioning Ubuntu 1-2 with Ansible
