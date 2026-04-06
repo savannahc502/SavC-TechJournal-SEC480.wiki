@@ -163,6 +163,13 @@ Next, we need an inventory file for the configuration values we want on the two 
 * Playbook file:  [ubuntu-blue.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/ubuntu-blue.yml)
 
 Update VSCode by importing the module again and syncing changes. In Bash, run the following and troubleshoot errors as needed: 
+
+```
+ansible-playbook -i inventories/milestone_7_ubuntu.yml --ask-pass --ask-become-pass ubuntu-blue.yml
+
+```
+
+After the first run, this more simple command should work: 
 ```
 ansible-playbook -i inventories/milestone_7_ubuntu.yml --ask-pass ubuntu-blue.yml
 ```
