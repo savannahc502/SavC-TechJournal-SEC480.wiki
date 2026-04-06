@@ -154,6 +154,10 @@ First, create a keypair in bash on the management VM (480-MGMT-Sav):
 ssh-keygen -t rsa -b 4096 -C "admin key"
 ```
 
+Then, we need to create the Ubuntu VMs. Using the 480-utils module, we can create two linked clones from Lily's Management VM (480-MGMT-Lily) base snapshot. Once turned on, they should grab a DHCP IP address from the BlueX pool. 
+* ubuntu-2 10.0.5.78
+* ubuntu-1 10.0.5.80
+
 Next, we need an inventory file for the configuration values we want on the two Ubuntu VMs, and a playbook to execute the provisioning. 
 * Inventory file: [milestone_7_ubuntu.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_7_ubuntu.yml)
 * Playbook file:  [ubuntu-blue.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/ubuntu-blue.yml)
