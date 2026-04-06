@@ -166,7 +166,6 @@ Update VSCode by importing the module again and syncing changes. In Bash, run th
 
 ```
 ansible-playbook -i inventories/milestone_7_ubuntu.yml --ask-pass --ask-become-pass ubuntu-blue.yml
-
 ```
 
 After the first run, this more simple command should work: 
