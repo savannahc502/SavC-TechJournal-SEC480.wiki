@@ -161,3 +161,8 @@ Then, we need to create the Ubuntu VMs. Using the 480-utils module, we can creat
 Next, we need an inventory file for the configuration values we want on the two Ubuntu VMs, and a playbook to execute the provisioning. 
 * Inventory file: [milestone_7_ubuntu.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_7_ubuntu.yml)
 * Playbook file:  [ubuntu-blue.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/ubuntu-blue.yml)
+
+Update VSCode by importing the module again and syncing changes. In Bash, run the following and troubleshoot errors as needed: 
+```
+ansible-playbook -i milestone_7_ubuntu.yml ubuntu-blue.yml
+```
