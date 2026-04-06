@@ -140,3 +140,11 @@ This was successful. Once deployed, the VMs just had to be turned on, and they a
 
 ## Deliverable 1 Demo Video
 
+https://github.com/user-attachments/assets/bde2aad4-8172-47cb-a6ac-e6b32f085bc5
+
+
+# Post Provisioning Rocky-1-3 with Ansible
+
+
+
+# Post Provisioning Ubuntu 1-2 with Ansible
