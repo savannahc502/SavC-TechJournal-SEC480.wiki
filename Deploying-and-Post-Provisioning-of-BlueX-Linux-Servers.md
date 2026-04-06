@@ -147,6 +147,9 @@ https://github.com/user-attachments/assets/bde2aad4-8172-47cb-a6ac-e6b32f085bc5
 
 ## Deliverable 2 Demo Video
 
+This deliverable video was too large to upload into GitHub. Here is the Google Drive Link: 
+* https://drive.google.com/file/d/1_I-vrDsUJcHIwbaILwG-HDpQiHX2dFdH/view?usp=sharing
+
 # Post Provisioning Ubuntu 1-2 with Ansible
 
 First, create a keypair in bash on the management VM (480-MGMT-Sav): 
