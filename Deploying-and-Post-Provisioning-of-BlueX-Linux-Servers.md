@@ -145,7 +145,7 @@ https://github.com/user-attachments/assets/bde2aad4-8172-47cb-a6ac-e6b32f085bc5
 
 # Post Provisioning Rocky-1-3 with Ansible
 
-
+## Deliverable 2 Demo Video
 
 # Post Provisioning Ubuntu 1-2 with Ansible
 
@@ -172,3 +172,9 @@ After the first run, this more simple command should work:
 ```
 ansible-playbook -i inventories/milestone_7_ubuntu.yml --ask-pass ubuntu-blue.yml
 ```
+
+## Deliverable 3 Demo Video
+
+https://github.com/user-attachments/assets/127ece94-cb60-4ea4-8b3c-6eb75e15d9d8
+
+
