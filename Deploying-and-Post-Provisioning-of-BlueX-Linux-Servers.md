@@ -134,6 +134,7 @@ In Savannah's [480-utils.psm1](https://github.com/savannahc502/SavC-TechJournal-
         Write-Host "Linked clone '$NewName' created successfully." -ForegroundColor Green
     }
 ```
+* I struggled with a syntax error for a while, but I sent this function into copilot for review and it found a singular missing bracket (ugh). 
 
 This was successful. Once deployed, the VMs just had to be turned on, and they automatically grabbed a DHCP IP address within the BlueX IP range. 
 
