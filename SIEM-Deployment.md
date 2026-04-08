@@ -74,7 +74,7 @@ Based on the Wazuh Documentation [here](https://documentation.wazuh.com/current/
   roles:
     - role: ../roles/wazuh/wazuh-indexer
       perform_installation: false
-  become: no
+  become: yes
   vars:
     indexer_node_master: true
     instances:
@@ -102,4 +102,9 @@ Based on the Wazuh Documentation [here](https://documentation.wazuh.com/current/
         ip: 10.0.5.10
         role: indexer
     indexer_custom_user: false
+```
+
+Run the playbook using: 
+```
+ansible-playbook wazuh-indexer-and-dashboard.yml -b -K
 ```
