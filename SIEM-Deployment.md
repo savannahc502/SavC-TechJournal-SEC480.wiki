@@ -70,7 +70,7 @@ touch playbooks/wazuh-indexer-and-dashboard.yml
 Based on the Wazuh Documentation [here](https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/index.html#prepare-the-playbook), add these contents into the new playbook: 
 
 ```
-- hosts: all_in_one
+- hosts: wazuh_server
   roles:
     - role: ../roles/wazuh/wazuh-indexer
       perform_installation: false
@@ -85,7 +85,7 @@ Based on the Wazuh Documentation [here](https://documentation.wazuh.com/current/
   tags:
     - generate-certs
 
-- hosts: all_in_one
+- hosts: wazuh_server
   become: yes
   become_user: root
   roles:
