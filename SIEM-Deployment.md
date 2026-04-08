@@ -75,6 +75,7 @@ Based on the Wazuh Documentation [here](https://documentation.wazuh.com/current/
     - role: ../roles/wazuh/wazuh-indexer
       perform_installation: false
   become: yes
+  become_user: root
   vars:
     indexer_node_master: true
     instances:
