@@ -44,3 +44,7 @@ The first milestone required setting up my own physical server, which included i
 # Milestone 8: Putting the Sec in DevSecOps
 
 [[SIEM Deployment]]
+
+# Milestone 9: Blue1.local
+
+[[ADDS for Blue LAN]]
