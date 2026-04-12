@@ -47,13 +47,6 @@ ipconfig /all
 
 ```
 
-This function:
-* Lets us select the VM
-* Prompts for Windows credentials
-* Runs netsh inside the guest OS
-* Sets the static IP, mask, gateway, and DNS
-* Prints the results using ipconfig /all
-
 ## Note on Invoke-VMScript 
 `Invoke‑VMScript` is a PowerCLI command that lets us run commands inside a virtual machine without logging into it ([source](https://powercli-core.readthedocs.io/en/latest/cmd_invoke.html)). For this milestone, we used `Invoke‑VMScript` to run netsh commands inside our Windows Server VM so we could set a static IP address. 
 
