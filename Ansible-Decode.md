@@ -26,7 +26,7 @@ all:  # "all" is used to list all the servers in an Ansible inventory file.
     device: ens34          # The network interface name that the netplan is being applied to.
 ```
 
-# Playbook Annotation ((ubuntu-blue.yml)[https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/ubuntu-blue.yml])
+# Playbook Annotation ([ubuntu-blue.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/ubuntu-blue.yml))
 
 ```yaml
 - name: Ubuntu Post-Provisioning  # The name of the playbook that will appear in the CLI when the script is run.
