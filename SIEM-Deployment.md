@@ -30,7 +30,7 @@ ssh-copy-id luser@10.0.5.87
 ```
 
 > [!NOTE]
-> The copying of the SSH public key only worked because the wazuh-ubuntu VM's network adapter was set to the bluex network so it picked up the IP address of 10.0.5.87. In a traditional environment, the IP should be static rather than assigned by DHCP. Additionally, upon installing the OS, we setup the luser account. 
+> The copying of the SSH public key only worked because the wazuh-ubuntu VM's network adapter was set to the bluex network so it picked up the IP address of 10.0.5.87. In a traditional environment, the IP should be static rather than assigned by DHCP. Additionally, upon installing the OS, we setup the privledged luser account. 
 
 ## Test Ansible Ping 
 
