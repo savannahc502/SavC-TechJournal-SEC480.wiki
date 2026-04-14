@@ -58,3 +58,175 @@ https://github.com/user-attachments/assets/81e8cb99-4422-4bda-a0b6-ba09e605c627
 
 
 # ADDS Deployment Over Ansible
+
+The next part of the lab required that we create an Ansible Playbook to do the following on dc-blue1:
+* Set the local admin password
+* Set the hostname (followed by reboot)
+* Create a New Forest/Domain called something like BLUE.local (reboot)
+* Create OU structure in AD
+
+## WinRM Setup 
+First, we wanted to test the Ansible connection to the Windows server. This failed, and after some research, we realized that our Windows server needed to have [WinRM](https://oneuptime.com/blog/post/2026-02-21-how-to-use-ansible-to-manage-windows-hosts-with-https-winrm/view) setup in order for Ansible to communicate properly. 
+
+On the Windows Server, we ran: 
+```powershell
+Set-Item WSMan:\localhost\Service\Auth\Basic -Value $true
+Set-Item WSMan:\localhost\Service\AllowUnencrypted -Value $true
+netsh advfirewall firewall add rule name="WinRM HTTP" dir=in action=allow protocol=TCP localport=5985
+Restart-Service WinRM
+```
+
+Using the following command, we were able to confirm that the Ansible connection was working:
+```bash
+ansible -i inventories/windows.yml servers -m ansible.windows.win_ping
+```
+
+## Ansible Files 
+
+### Ansible Inventory 
+The Ansible inventory that was referenced in the previous section, which we wrote first to test the Ansible connection, is [windows.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/windows.yml): 
+```yaml
+all:
+  children:
+    servers:
+      hosts:
+        dc-blue1:
+          ansible_host: 10.0.5.5
+          ansible_user: deployer
+          ansible_connection: winrm
+          ansible_winrm_transport: basic
+          ansible_winrm_port: 5985
+          ansible_winrm_server_cert_validation: ignore
+```
+
+### Group Variables 
+The group variable file, which could be included in the playbook or in its own file, is [ansible/group_vars/servers.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/group_vars/servers.yml):
+```yaml
+hostname: dc-blue1
+domain: BLUE.local
+```
+
+> [!NOTE]
+> Upon running the playbook the first time, we got an error related to an undefined variable for `hostname`. This is because servers.yml was originally located in `ansible/windows_server/group_vars/servers.yml`. However, Ansible autoloads from `ansible/group_vars/`. Once the file structure was corrected, that issue was resolved. 
+
+### Playbook 
+THE MEAT (aka the playbook) is [/ansible/dc-setup.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/dc-setup.yml):
+```yaml
+- name: domain Controller Config
+  hosts: servers
+  vars_prompt:
+    - name: password
+      prompt: Enter new local admin password
+      private: yes
+
+  tasks:
+    - name: set new local admin password
+      ansible.windows.win_user:
+        name: Administrator
+        password: "{{ password }}"
+        password_expired: false
+        update_password: always
+
+    - name: hostname
+      ansible.windows.win_hostname:
+        name: "{{ hostname }}"
+      register: hostname_change
+
+    - name: reboot
+      ansible.windows.win_reboot:
+      when: hostname_change.reboot_required
+
+    - name: new forest
+      microsoft.ad.domain:
+        dns_domain_name: "{{ domain }}"
+        safe_mode_password: "{{ password }}"
+      register: domain_install
+
+    - name: reboot
+      ansible.windows.win_reboot:
+        test_command: 'exit (Get-Service -Name DNS).Status -ne "Running"'
+      when: domain_install.reboot_required
+
+    - name: DNS forwarder
+      ansible.windows.win_shell: Add-DnsServerForwarder -IPAddress 10.0.5.2
+
+    - name: wait for AD to finish
+      ansible.builtin.pause:
+        seconds: 60
+
+    - name: wait for WinRM 
+      ansible.windows.win_wait_for:
+        port: 5985
+        delay: 10
+        timeout: 300
+
+    - name: copy OU script
+      ansible.builtin.copy:
+        src: /home/admin/SavC-TechJournal-SEC480/ansible/windows_server/files/winServer/ou.ps1.j2
+        dest: C:\Users\Administrator\ou.ps1
+
+    - name: create OU structure
+      ansible.windows.win_shell: |
+        powershell -ExecutionPolicy Bypass -File C:\Users\Administrator\ou.ps1
+```
+
+> [!CAUTION]
+> Originally, we used `ansible.windows.win_domain` instead of `microsoft.ad.domain` as the module for the `new forest` task. We received an error that the module was removed and to use the latter instead. 
+
+### OU Script 
+
+The OU script can be found at [/ansible/windows_server/files/winServer/ou.ps1.j2](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/windows_server/files/winServer/ou.ps1.j2): 
+```powershell
+Import-Module ActiveDirectory
+
+New-ADOrganizationalUnit -Name "BLUE1" -Path "DC=BLUE,DC=local" -ProtectedFromAccidentalDeletion $false
+
+New-ADOrganizationalUnit -Name "Accounts" -Path "OU=BLUE1,DC=BLUE,DC=local" -ProtectedFromAccidentalDeletion $false
+New-ADOrganizationalUnit -Name "Groups" -Path "OU=BLUE1,DC=BLUE,DC=local" -ProtectedFromAccidentalDeletion $false
+New-ADOrganizationalUnit -Name "Computers" -Path "OU=BLUE1,DC=BLUE,DC=local" -ProtectedFromAccidentalDeletion $false
+New-ADOrganizationalUnit -Name "Servers" -Path "OU=BLUE1,DC=BLUE,DC=local" -ProtectedFromAccidentalDeletion $false
+New-ADOrganizationalUnit -Name "Workstations" -Path "OU=BLUE1,DC=BLUE,DC=local" -ProtectedFromAccidentalDeletion $false
+```
+
+## SSH Setup for Domain Admin Login
+
+The lab required logging in via SSH as a domain admin and running AD commands. On the Windows Server: 
+```powershell
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+
+Start-Service sshd
+Set-Service -Name sshd -StartupType Automatic
+
+New-NetFirewallRule -Name sshd -DisplayName "OpenSSH Server" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
+```
+
+Update the SSHD Config: 
+```powershell
+notepad "C:\ProgramData\ssh\sshd_config"
+
+# Uncomment the lines: 
+# PasswordAuthentication yes
+# PubkeyAuthentication yes
+
+Restart-Service sshd
+```
+
+## Deliverable 2 Demo Video
+
+SSH into the Windows Server: 
+```bash
+ssh 'BLUE\Administrator'@10.0.5.5
+```
+
+Run the lab confirmation commmands: 
+```powershell
+hostname
+whoami
+Get-ADGroupMember -Identity "Domain Admins"
+Get-ADOrganizationalUnit -LDAPFilter '(name=*)' -SearchBase 'OU=BLUE1,DC=BLUE,DC=local' | Format-Table Name
+```
+
+
+https://github.com/user-attachments/assets/3b33b115-7857-4982-ae29-e93aeab57634
+
+
