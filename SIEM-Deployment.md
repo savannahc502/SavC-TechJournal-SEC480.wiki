@@ -15,3 +15,90 @@ After researching and learning that Ubuntu 22.04 would work with Wazuh 4.7, we d
 
 > [!WARNING]
 > Remember to change the CD/DVD drive back to the host after installing the OS from the ISO
+
+## Preparing the Server VM (wazuh-ubuntu)
+
+On the Server VM, we installed the necessary packages: 
+```bash
+sudo apt update
+sudo apt install -y python3 python3-apt openssh-server
+```
+
+From MGMT-Sav (the Ansible controller): 
+```
+ssh-copy-id luser@10.0.5.87
+```
+
+> [!NOTE]
+> The copying of the SSH public key only worked because the wazuh-ubuntu VM's network adapter was set to the bluex network so it picked up the IP address of 10.0.5.87. In a traditional environment, the IP should be static rather than assigned by DHCP. Additionally, upon installing the OS, we setup the luser account. 
+
+## Test Ansible Ping 
+
+We created the inventory file [ansible/inventories/milestone_8_wazuh.ini](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_8_wazuh.ini):
+```ini
+[wazuh_server]
+10.0.5.87 ansible_ssh_user=luser
+
+[wazuh_agents]
+10.0.5.84 ansible_ssh_user=admin
+```
+
+Test the connectivity: 
+```
+ansible wazuh_server -i inventories/milestone_8_wazuh.ini -m ping
+```
+
+# Wazuh Server Installation Playbook 
+The playbook we wrote is based on a lab from a previous lab where we [manually installed Wazuh](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.2-Wazuh). 
+
+We wrote [install-wazuh-server-ubuntu.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/install-wazuh-server-ubuntu.yml): 
+
+```yaml
+- name: Install Wazuh Server (Manager + Indexer + Dashboard) on Ubuntu
+  hosts: wazuh_server
+  become: yes
+
+  tasks:
+    - name: Install dependencies
+      apt:
+        name:
+          - curl
+          - wget
+          - apt-transport-https
+          - gnupg
+        state: present
+        update_cache: yes
+
+    - name: Download Wazuh installer script
+      get_url:
+        url: https://packages.wazuh.com/4.7/wazuh-install.sh
+        dest: /tmp/wazuh-install.sh
+        mode: '0755'
+
+    - name: Run Wazuh pre-install (auto mode)
+      command: bash /tmp/wazuh-install.sh -a
+
+    - name: Run full Wazuh install (indexer + manager + dashboard)
+      command: bash /tmp/wazuh-install.sh -i -o -a
+```
+
+The command `bash wazuh-install.sh -a` runs the preinstall, whereas `bash /tmp/wazuh-install.sh -i -o -a` installs the indexer and manager/dashboard. 
+
+We used basic Ansible modules like `command` to run plaintext commands in the shell, `get_url` to download the script from the web, and `apt` to install packages (similar to running `sudo apt install` manually). 
+
+Running the playbook: 
+```bash
+ansible-playbook -i inventories/milestone_8_wazuh.ini install-wazuh-server.yml --ask-pass
+```
+
+# Troubleshoot Dashboard Login 
+
+After installation, the dashboard was reachable, but the admin password was not displayed in the Ansible output. We found a [YouTube Video](https://www.youtube.com/watch?v=w3li21_79uE) that walked through how to reset the default `admin` password. After doing so, login to the dashboard was successful. 
+
+# Deliverable 1 Demo Video
+
+Here is proof of the Ansible playbook run, us logging into the Wazuh Dashboard, and a walkthrough of the playbook tasks: 
+
+https://github.com/user-attachments/assets/15c7f487-0f71-44f7-b984-709ed021eb7f
+
+
