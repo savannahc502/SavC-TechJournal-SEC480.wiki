@@ -9,7 +9,7 @@ While the original lab instructions ask that we use the 480-Utils module to clon
 * We needed a OS system that supported Wazuh (previous tries of this lab on our Rocky Base and Ubuntu Base failed) 
 * We needed a VM that enough RAM, CPUs, and storage to support the deployment (our bases were too small) 
  
-Our first couple of tries of this lab failed because we were going for complex deployments (ex. we tried using the official [Wazuh Ansible deployment scripts](https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/index.html) on VMs and OS configurations that were just not compatible. Once we went more simple, everything worked. 
+Our first couple of tries of this lab failed because we were going for complex deployments (ex. we tried using the official [Wazuh Ansible deployment scripts](https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/index.html) on VMs and OS configurations that were just not compatible). Once we went more simple, everything worked. 
 
 After researching and learning that Ubuntu 22.04 would work with Wazuh 4.7, we downloaded the [server install image](https://releases.ubuntu.com/22.04/) and uploaded that to our datastore2. After creating the VM with 4 CPUs, 8GB of RAM, and 40GB of thin provisioned hard disk space, we were able to turn the VM on and install the OS. 
 
