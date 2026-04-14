@@ -249,6 +249,8 @@ https://github.com/user-attachments/assets/3b33b115-7857-4982-ae29-e93aeab57634
 
 # Deliverable 3 Script Walk Through Video
 
+https://github.com/user-attachments/assets/1c204491-e60e-44f6-b1bb-94d42f20d400
+
 # Resources 
 * https://madlabber.wordpress.com/2019/09/08/creating-a-new-active-directory-forest-with-ansible/
 * https://learn.microsoft.com/powershell/module/activedirectory/new-adorganizationalunit
