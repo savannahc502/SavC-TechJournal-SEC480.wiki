@@ -242,3 +242,18 @@ Get-ADOrganizationalUnit -LDAPFilter '(name=*)' -SearchBase 'OU=BLUE1,DC=BLUE,DC
 https://github.com/user-attachments/assets/3b33b115-7857-4982-ae29-e93aeab57634
 
 
+# Deliverable 3 Script Walk Through Video
+
+# Resources 
+* https://madlabber.wordpress.com/2019/09/08/creating-a-new-active-directory-forest-with-ansible/
+* https://learn.microsoft.com/powershell/module/activedirectory/new-adorganizationalunit
+* https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse
+* https://learn.microsoft.com/windows/win32/winrm/portal
+* https://learn.microsoft.com/windows/win32/winrm/connecting-to-winrm
+* https://galaxy.ansible.com/ui/repo/published/microsoft/ad/
+* https://docs.ansible.com/ansible/latest/collections/ansible/windows/win_user_module.html
+* https://docs.ansible.com/ansible/latest/collections/ansible/windows/win_hostname_module.html
+* https://docs.ansible.com/ansible/latest/collections/ansible/windows/win_reboot_module.html
+* https://docs.ansible.com/ansible/latest/collections/ansible/windows/win_shell_module.html
+* https://docs.ansible.com/ansible/latest/collections/ansible/windows/win_copy_module.html
+* https://docs.ansible.com/ansible/latest/collections/ansible/windows/win_wait_for_module.html
