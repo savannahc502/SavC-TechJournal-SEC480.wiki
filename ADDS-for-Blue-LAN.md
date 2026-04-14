@@ -83,6 +83,18 @@ ansible -i inventories/windows.yml servers -m ansible.windows.win_ping
 
 ## Ansible Files 
 
+We had to create four files for this lab: 
+1) `/ansible/inventories/windows.yml`
+   * The Ansible inventory file listing the Windows host. This tells Ansible where the DC is and is used by `dc-setup.yml` to target the host.  
+2) `/ansible/group_vars/servers.yml`
+   * A variable file for all hosts in the servers group. `dc-setup.yml` reads these values when renaming the host and creating the domain. 
+3) `/ansible/dc-setup.yml`
+   * The main Ansible playbook that automates the entire domain controller setup. It uses variables from `servers.yml`, targets the host defined in `windows.yml`, and copies and executes the OU script `ou.ps1.j2`
+4) `/ansible/windows_server/files/winServer/ou.ps1.j2`
+   * A PowerShell script template that creates the BLUE1 OU structure. Copied to the Windows Server by `dc-setup.yml` and is executed after AD DS is fully initialized. 
+   * The OU script creates the folder‑like structure inside Active Directory where all BLUE1 users, computers, and groups will eventually live. It’s kept as its own script because PowerShell handles nested OU creation more reliably than Ansible.
+
+
 ### Ansible Inventory 
 The Ansible inventory that was referenced in the previous section, which we wrote first to test the Ansible connection, is [windows.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/windows.yml): 
 ```yaml
