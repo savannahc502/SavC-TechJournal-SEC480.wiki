@@ -225,6 +225,11 @@ Restart-Service sshd
 
 ## Deliverable 2 Demo Video
 
+Run the Ansible Playbook: 
+```
+ansible-playbook -i inventories/windows.yml dc-setup.yml --ask-pass
+```
+
 SSH into the Windows Server: 
 ```bash
 ssh 'BLUE\Administrator'@10.0.5.5
