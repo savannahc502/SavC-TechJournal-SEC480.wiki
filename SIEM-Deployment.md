@@ -103,7 +103,7 @@ https://github.com/user-attachments/assets/15c7f487-0f71-44f7-b984-709ed021eb7f
 
 # Wazuh Agent Deployment Ansible Playbook 
 
-We changed the Rock-Linux VM (after taking a snapshot) to the bluex network where it grabbed an IP address of `10.0.5.88`. This will serve as our Wazuh agent. 
+Since we are using an older version of Wazuh, we had to download an older OS version again to support the agent. We went with [Rocky Linux minimal ISO](https://rockylinux.org/download). 
 
 We updated [milestone_8_wazuh.ini](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_8_wazuh.ini): 
 ```ini
@@ -116,13 +116,14 @@ We updated [milestone_8_wazuh.ini](https://github.com/savannahc502/SavC-TechJour
  
 Then on the Rocky Server, we started to make sure that it was set up for Ansible deployment: 
 ```
+sudo hostnamectl set-hostname rocky-wazuh
 sudo dnf update -y
 sudo dnf install -y python3
 sudo dnf install -y openssh-server
 sudo dnf install -y python3-dnf
 ```
 
-From MGMT-Sav (the Ansible controller):
+We then made the "luser" account with sudo privileges on `rocky-wazuh`. From MGMT-Sav (the Ansible controller):
 ```bash
 ssh-copy-id luser@10.0.5.88
 ```
