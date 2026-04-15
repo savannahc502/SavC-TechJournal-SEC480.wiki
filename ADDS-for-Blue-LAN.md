@@ -1,10 +1,10 @@
 # Lab Introduction 
 
-For Milestone 9, we set up a new Windows Server on the BLUE1 network and turned it into a domain controller. We used our 480‑Utils PowerCLI functions to clone a Windows Server 2019 VM, place it on the BLUE‑LAN, and configure a static IP address. After the server was ready, we used Ansible to automate the rest of the setup — setting the local admin password, changing the hostname, creating the BLUE.local domain, adding DNS forwarders, and building the OU structure. 
+For Milestone 9, we set up a new Windows Server on the BLUE1 network and turned it into a domain controller. We used our 480‑Utils PowerCLI functions to clone a Windows Server 2019 VM, place it on the BLUE‑LAN, and configure a static IP address. After the server was ready, we used Ansible to automate the rest of the setup -- setting the local admin password, changing the hostname, creating the BLUE.local domain, adding DNS forwarders, and building the OU structure. 
 
 # Set-WindowsIP Function and Invoke-VMScript
 
-As part of this Milestone, we needed to deploy a new Windows Server 2019 VM on the BlueX network and configure it to act as a domain controller. After cloning the VM and placing it on the BLUE‑LAN, the next step was to assign it a static IP address. 
+As part of this Milestone, we needed to deploy a new Windows Server 2019 VM on the BlueX network and configure it to act as a domain controller. After cloning the VM and placing it on the BLUE‑LAN we assigned it a static IP address. 
 > [!CAUTION]
 > VMs and network adapters can be tricky in virtualized environments!!! In our case, the default network adapter inside the cloned Windows Server VM did not initialize correctly, so Windows didn’t detect any usable network interface. To fix this, we had to add a second network adapter in vSphere. However, adding a second adapter introduces another issue: Windows will often prefer the DHCP address from the first adapter instead of the static IP you configure on the second one. To work around this, we set a “fake” static IP on the adapter we intended to use, then disabled or removed the original DHCP adapter. This entire problem would be avoidable if the base VM had VMware Tools installed properly and the network adapter was recognized on first boot.
 
