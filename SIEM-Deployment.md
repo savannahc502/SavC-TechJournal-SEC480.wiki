@@ -101,4 +101,91 @@ Here is proof of the Ansible playbook run, us logging into the Wazuh Dashboard, 
 
 https://github.com/user-attachments/assets/15c7f487-0f71-44f7-b984-709ed021eb7f
 
+# Wazuh Agent Deployment Ansible Playbook 
 
+We changed the Rock-Linux VM (after taking a snapshot) to the bluex network where it grabbed an IP address of `10.0.5.88`. This will serve as our Wazuh agent. 
+
+We updated [milestone_8_wazuh.ini](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_8_wazuh.ini): 
+```ini
+[wazuh_server]
+10.0.5.87 ansible_ssh_user=luser
+
+[wazuh_agents]
+10.0.5.88 ansible_ssh_user=luser
+```
+ 
+Then on the Rocky Server, we started to make sure that it was set up for Ansible deployment: 
+```
+sudo dnf update -y
+sudo dnf install -y python3
+sudo dnf install -y openssh-server
+sudo dnf install -y python3-dnf
+```
+
+From MGMT-Sav (the Ansible controller):
+```bash
+ssh-copy-id luser@10.0.5.88
+```
+
+Test Ansible connectivity: 
+```
+ansible wazuh_agents -i inventories/milestone_8_wazuh.ini -m ping
+```
+
+We wrote [install-wazuh-agent.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/install-wazuh-agent.yml):
+
+```yaml
+- name: install and configure wazuh agent rocky
+  hosts: wazuh_agents
+  become: yes
+
+  vars:
+    wazuh_manager_ip: "10.0.5.87"
+    wazuh_agent_group: "linux"
+    wazuh_agent_name: "{{ inventory_hostname }}"
+
+  tasks:
+    - name: dependencies
+      dnf:
+        name:
+          - curl
+          - gnupg2
+        state: present
+
+    - name: wazuh agent url download
+      get_url:
+        url: https://packages.wazuh.com/4.x/yum/wazuh-agent-4.7.5-1.x86_64.rpm
+        dest: /tmp/wazuh-agent.rpm
+
+    - name: install wazuh agent
+      command: rpm -ihv /tmp/wazuh-agent.rpm
+
+    - name: manager IP
+      lineinfile:
+        path: /var/ossec/etc/ossec.conf
+        regexp: '<address>.*</address>'
+        line: '<address>{{ wazuh_manager_ip }}</address>'
+
+    - name: agent name
+      lineinfile:
+        path: /var/ossec/etc/ossec.conf
+        regexp: '<name>.*</name>'
+        line: '<name>{{ wazuh_agent_name }}</name>'
+
+    - name: agent group
+      lineinfile:
+        path: /var/ossec/etc/ossec.conf
+        regexp: '<group>.*</group>'
+        line: '<group>{{ wazuh_agent_group }}</group>'
+
+    - name: enable and start wazuh 
+      systemd:
+        name: wazuh-agent
+        enabled: yes
+        state: restarted
+```
+
+Run the playbook: 
+```
+ansible-playbook -i inventories/milestone_8_wazuh.ini install-wazuh-agent.yml --ask-pass --ask-become-pass
+```
