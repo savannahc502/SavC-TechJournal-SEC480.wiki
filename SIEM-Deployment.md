@@ -123,6 +123,7 @@ sudo hostnamectl set-hostname rocky-wazuh
 sudo dnf update -y
 sudo dnf install -y python3
 sudo dnf install -y openssh-server
+sudo systemctl enable --now sshd
 sudo dnf install -y python3-dnf
 ```
 
