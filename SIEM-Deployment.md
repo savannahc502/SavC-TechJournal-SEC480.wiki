@@ -103,7 +103,10 @@ https://github.com/user-attachments/assets/15c7f487-0f71-44f7-b984-709ed021eb7f
 
 # Wazuh Agent Deployment Ansible Playbook 
 
-Since we are using an older version of Wazuh, we had to download an older OS version again to support the agent. We went with [Rocky Linux minimal ISO](https://rockylinux.org/download). 
+Since we are using an older version of Wazuh, we had to download an older OS version again to support the agent. We went with [Rocky Linux minimal ISO](https://rockylinux.org/download). This VM had: 
+* 2 CPUS
+* 2 GB Ram
+* 20 GB HD Thin 
 
 We updated [milestone_8_wazuh.ini](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/inventories/milestone_8_wazuh.ini): 
 ```ini
