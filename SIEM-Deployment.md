@@ -114,7 +114,7 @@ We updated [milestone_8_wazuh.ini](https://github.com/savannahc502/SavC-TechJour
 10.0.5.87 ansible_ssh_user=luser
 
 [wazuh_agents]
-10.0.5.88 ansible_ssh_user=luser
+10.0.5.89 ansible_ssh_user=luser
 ```
  
 Then on the Rocky Server, we started to make sure that it was set up for Ansible deployment: 
@@ -129,7 +129,7 @@ sudo dnf install -y python3-dnf
 
 We then made the "luser" account with sudo privileges on `rocky-wazuh`. From MGMT-Sav (the Ansible controller):
 ```bash
-ssh-copy-id luser@10.0.5.88
+ssh-copy-id luser@10.0.5.89
 ```
 
 Test Ansible connectivity: 
