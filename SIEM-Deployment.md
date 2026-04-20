@@ -137,7 +137,7 @@ Test Ansible connectivity:
 ansible wazuh_agents -i inventories/milestone_8_wazuh.ini -m ping
 ```
 
-We wrote [install-wazuh-agent.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/install-wazuh-agent.yml):
+We wrote [install-wazuh-agent.yml](https://github.com/savannahc502/SavC-TechJournal-SEC480/blob/main/ansible/install-wazuh-agent.yml) by referencing [old lab material](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.2-Wazuh#wazuhossec-agent-on-web01-savannah):
 
 ```yaml
 - name: install and configure wazuh agent rocky
