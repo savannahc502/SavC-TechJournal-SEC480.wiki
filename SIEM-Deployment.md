@@ -188,3 +188,9 @@ Run the playbook:
 ```
 ansible-playbook -i inventories/milestone_8_wazuh.ini install-wazuh-agent.yml --ask-pass --ask-become-pass
 ```
+
+# Deliverable 2 Demo Video
+
+https://github.com/user-attachments/assets/b71f8545-db34-42cc-84d5-1083b36300fd
+
+
